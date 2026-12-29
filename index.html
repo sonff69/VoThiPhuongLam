@@ -1416,9 +1416,9 @@
     .search-clear:hover { transform: scale(1.08); }
     .blossom-dock {
       position: absolute;
-      right: -54px;
-      bottom: -26px;
-      width: 96px;
+      right: -70px;
+      bottom: -24px;
+      width: 84px;
       height: auto;
       pointer-events: none;
       filter: drop-shadow(0 8px 14px rgba(14,27,49,0.28));
@@ -2098,12 +2098,12 @@
     /* Reposition bottom search pill to bottom-right for clean balance */
     .floating-search-wrap {
       left: auto;
-      right: 62px;
+      right: 78px;
       bottom: 18px;
       transform: translateZ(0);
       will-change: transform;
       z-index: 900;
-      width: min(370px, calc(100vw - 320px));
+      width: min(370px, calc(100vw - 340px));
     }
 
     /* Responsive adjustments for Album Layout */
@@ -2137,6 +2137,101 @@
     }
     /* Ensure copy buttons never cover prompt text */
     .prompt-code { padding-right: 78px; }
+
+  
+    /* =========================================================
+       ELEVATED ART POLISH & UNIQUE BOOKLET DISCS
+       ========================================================= */
+    .album-hero-card {
+      background:
+        radial-gradient(640px circle at 12% 10%, rgba(255,255,255,0.68), transparent 60%),
+        radial-gradient(520px circle at 92% 88%, rgba(196,214,244,0.45), transparent 60%),
+        rgba(248, 250, 255, 0.90);
+      border: 1.5px solid rgba(255,255,255,0.88);
+      box-shadow:
+        0 28px 64px -24px rgba(14, 27, 49, 0.30),
+        0 2px 0 rgba(255,255,255,0.9) inset,
+        0 -1px 0 rgba(28,51,88,0.06) inset;
+    }
+    .pearl-card {
+      border: 1px solid rgba(255,255,255,0.82);
+      box-shadow:
+        0 18px 38px -22px rgba(20, 37, 66, 0.24),
+        0 1px 0 rgba(255,255,255,0.9) inset;
+      transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out), border-color 0.28s ease;
+    }
+    .pearl-card:hover {
+      border-color: rgba(143, 166, 212, 0.55);
+      box-shadow:
+        0 26px 48px -22px rgba(20, 37, 66, 0.28),
+        0 1px 0 rgba(255,255,255,0.95) inset;
+    }
+    .navy-card {
+      background:
+        radial-gradient(460px circle at 85% 15%, rgba(147,179,235,0.22), transparent 58%),
+        linear-gradient(145deg, #152846 0%, #1d355a 56%, #284574 100%);
+      box-shadow:
+        0 22px 46px -18px rgba(14, 27, 49, 0.48),
+        0 1px 0 rgba(255,255,255,0.18) inset;
+    }
+    .hero-navy-banner {
+      background:
+        radial-gradient(380px circle at 50% -20%, rgba(190,214,252,0.26), transparent 65%),
+        linear-gradient(135deg, #10203a 0%, #1b3358 50%, #2b4a7d 100%);
+      box-shadow:
+        0 20px 44px -18px rgba(14, 27, 49, 0.55),
+        0 1px 0 rgba(255,255,255,0.22) inset;
+    }
+    .polaroid-card {
+      transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+    }
+    .sleeve-stage:hover .polaroid-card {
+      transform: rotate(-1.5deg) translateY(-3px);
+      box-shadow: 0 28px 50px -16px rgba(14, 27, 49, 0.38);
+    }
+    /* Pure-CSS unique mini holographic CDs for the 6 booklet strips & staff preview (zero repeated PNGs!) */
+    .css-mini-cd {
+      position: relative;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background:
+        conic-gradient(from 15deg,
+          #dbe7fa 0deg, #8daee0 55deg, #f3f7ff 115deg, #5d82c2 180deg,
+          #d7e5fb 240deg, #9bb8e6 300deg, #dbe7fa 360deg);
+      border: 2px solid rgba(255,255,255,0.85);
+      box-shadow: 0 4px 12px rgba(14,27,49,0.25);
+      animation: spinSlow 11s linear infinite;
+    }
+    .css-mini-cd::after {
+      content: '';
+      position: absolute;
+      inset: 31%;
+      border-radius: 50%;
+      background: #1c3358;
+      border: 2px solid rgba(255,255,255,0.9);
+    }
+    .css-mini-cd.t2 { filter: hue-rotate(-14deg) saturate(1.1); }
+    .css-mini-cd.t3 { filter: hue-rotate(16deg) saturate(1.08); }
+    .css-mini-cd.t4 { filter: hue-rotate(-24deg) brightness(1.04); }
+    .css-mini-cd.t5 { filter: hue-rotate(28deg) saturate(1.16); }
+    .css-mini-cd.t6 { filter: hue-rotate(-8deg) contrast(1.08); }
+
+    /* Unique charm positions */
+    .charm-headphones { position: absolute; right: 16px; top: -82px; width: 84px; pointer-events: none; filter: drop-shadow(0 12px 22px rgba(20,37,66,0.25)); animation: floatGentle 5.4s ease-in-out infinite; z-index: 4; }
+    .charm-ticket { position: absolute; right: 20px; top: -24px; width: 126px; transform: rotate(9deg); pointer-events: none; filter: drop-shadow(0 14px 24px rgba(14,27,49,0.34)); animation: floatGentle 6s ease-in-out infinite; z-index: 4; }
+    .charm-camera { position: absolute; right: 22px; bottom: -22px; width: 108px; transform: rotate(-6deg); pointer-events: none; filter: drop-shadow(0 12px 22px rgba(14,27,49,0.36)); animation: floatGentle 5.6s ease-in-out infinite; z-index: 4; }
+    .charm-note { width: 42px; flex-shrink: 0; filter: drop-shadow(0 6px 12px rgba(14,27,49,0.38)); animation: floatGentle 4.2s ease-in-out infinite; }
+    .charm-butterfly { width: 94px; position: absolute; top: -24px; right: 22px; pointer-events: none; filter: drop-shadow(0 12px 22px rgba(20,37,66,0.24)); animation: floatGentle 4.9s ease-in-out infinite; transform: rotate(-8deg); }
+    .charm-blossom-about { position: absolute; top: -24px; right: -20px; width: 112px; opacity: 0.96; pointer-events: none; transform: rotate(-10deg); filter: drop-shadow(0 10px 20px rgba(20,37,66,0.22)); animation: floatGentle 6.4s ease-in-out infinite; z-index: 2; }
+    @media (max-width: 720px) {
+      .charm-headphones, .charm-ticket, .charm-camera, .charm-blossom-about { display: none; }
+      .charm-butterfly { width: 64px; top: -14px; right: 4px; }
+      .charm-note { width: 32px; }
+    }
+    .lesson-hero { overflow: visible; }
+    .staff-card { position: relative; overflow: visible; }
+    .staff-scroll { overflow-x: auto; }
 
   </style>
 </head>
@@ -2243,7 +2338,7 @@
       <div class="album-hero-card reveal">
         <div class="album-hero-grid">
           <div style="position:relative;">
-            <img src="assets/blossom_crystal.png" alt="" class="deco-charm charm-blossom-hero" style="width:116px;top:-28px;right:-24px;opacity:0.9;" aria-hidden="true" />
+            <img src="assets/blossom_sprig.png" alt="" class="charm-blossom-about" aria-hidden="true" />
             <div class="hero-top-pill"><span class="pulse-dot"></span>VNU-SIS • QUẢN LÝ GIẢI TRÍ &amp; SỰ KIỆN • 2026</div>
             <div class="hero-navy-banner">
               <div class="banner-eyebrow">Digital Album Portfolio • Nhập môn Công nghệ số</div>
@@ -2357,7 +2452,7 @@
               <span class="jewel-note" style="top:22px;left:28px;">♪</span>
               <span class="jewel-note" style="top:34px;right:30px;animation-delay:0.8s;">♫</span>
               <span class="jewel-note" style="bottom:52px;left:24px;animation-delay:1.4s;">♬</span>
-              <img src="assets/heart_chrome.png" alt="Trái tim pha lê" class="jewel-heart" />
+              <img src="assets/ribbon_chrome.png" alt="Nơ ruy-băng bạc pha lê" class="jewel-heart" style="width:62%;" />
               <svg class="jewel-ecg" viewBox="0 0 220 28" fill="none" aria-hidden="true">
                 <path d="M0 14 H56 L66 6 L76 22 L86 4 L96 24 L106 14 H140 L150 9 L160 19 L170 14 H220" stroke="#dce8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -2412,6 +2507,28 @@
         </div>
       </div>
 
+      <div class="grid-2 reveal" style="margin-top:26px;">
+        <div class="pearl-card">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Sở thích &amp; Gu thẩm mỹ</div>
+          <p style="font-size:14px;color:var(--text-secondary);">Mình thích cảm giác đứng sau cánh gà nhìn một sân khấu sáng đèn đúng nhịp, mê âm nhạc indie dịu mắt xanh nhạt, thích chụp ảnh góc phố Hà Nội và mày mò cách công nghệ biến những câu chuyện văn hóa thành trải nghiệm chạm đến cảm xúc người xem.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;">
+            <span class="pill">Lễ hội âm nhạc</span>
+            <span class="pill">Di sản văn hóa</span>
+            <span class="pill">Thiết kế trải nghiệm</span>
+            <span class="pill">Kể chuyện thị giác</span>
+          </div>
+        </div>
+        <div class="navy-card" style="padding:24px;">
+          <div class="eyebrow" style="color:#b8cae8;"><span class="eyebrow-dot" style="background:#dbe7fc;box-shadow:0 0 0 4px rgba(219,231,252,0.2);"></span>Điểm nhấn học phần</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;">
+            <div><div style="font-size:2rem;font-weight:800;line-height:1.1;">06</div><div style="font-size:12px;color:#c5d4ec;">Bài tập hoàn chỉnh</div></div>
+            <div><div style="font-size:2rem;font-weight:800;line-height:1.1;">44</div><div style="font-size:12px;color:#c5d4ec;">Ảnh minh chứng thực tế</div></div>
+            <div><div style="font-size:2rem;font-weight:800;line-height:1.1;">12</div><div style="font-size:12px;color:#c5d4ec;">Nguồn học thuật thẩm định</div></div>
+            <div><div style="font-size:2rem;font-weight:800;line-height:1.1;">09</div><div style="font-size:12px;color:#c5d4ec;">Prompt thực nghiệm</div></div>
+          </div>
+        </div>
+      </div>
+
       <div class="section-head reveal" style="margin-top:42px;">
         <div>
           <h2 class="section-title">Lộ trình phát triển cá nhân</h2>
@@ -2435,9 +2552,41 @@
           <p style="font-size:13.8px;color:var(--text-secondary);">Kết nối công nghệ tương tác số với giá trị di sản Việt Nam để tạo nên những sự kiện chạm tới cảm xúc cộng đồng.</p>
         </div>
       </div>
+
+      <div class="section-head reveal" style="margin-top:40px;">
+        <div>
+          <h2 class="section-title">Mục tiêu của Digital Portfolio này</h2>
+          <p class="section-sub">Nơi lưu giữ hành trình rèn luyện và tư duy của mình qua từng chương học</p>
+        </div>
+      </div>
+      <div class="navy-card reveal" style="position:relative;overflow:visible;">
+        <img src="assets/ticket_concert.png" alt="" class="charm-ticket" aria-hidden="true" />
+        <div class="grid-2" style="gap:16px;">
+          <div style="padding:16px;border-radius:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);">
+            <strong style="display:block;margin-bottom:5px;">1. Thể hiện trọn vẹn năng lực số đã rèn luyện</strong>
+            <p style="font-size:13.5px;color:#cddcf2;">Minh chứng cụ thể qua 06 chương kiến thức: quản lý tệp, khai thác thông tin, viết prompt AI, cộng tác trực tuyến, sáng tạo nội dung đa phương tiện và thực hành đạo đức học thuật.</p>
+          </div>
+          <div style="padding:16px;border-radius:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);">
+            <strong style="display:block;margin-bottom:5px;">2. Lưu trữ khoa học &amp; dễ dàng chia sẻ công khai</strong>
+            <p style="font-size:13.5px;color:#cddcf2;">Toàn bộ báo cáo PDF, hình ảnh và phân tích từng bài được sắp xếp gọn trong một đường dẫn GitHub Pages, xem trực tiếp không cần tải về.</p>
+          </div>
+          <div style="padding:16px;border-radius:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);">
+            <strong style="display:block;margin-bottom:5px;">3. Biến báo cáo tĩnh thành trải nghiệm tương tác</strong>
+            <p style="font-size:13.5px;color:#cddcf2;">Thay vì đọc những trang chữ dày đặc, người xem có thể thử lọc 12 tài liệu, đối chiếu 9 câu lệnh prompt, di chuyển thẻ công việc Trello hay khám phá tỷ trọng đóng góp giữa người và AI.</p>
+          </div>
+          <div style="padding:16px;border-radius:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);">
+            <strong style="display:block;margin-bottom:5px;">4. Minh bạch, trung thực và giữ dấu ấn cá nhân</strong>
+            <p style="font-size:13.5px;color:#cddcf2;">Ghi rõ phạm vi sử dụng công cụ AI ở từng bài tập và trang Tổng kết, tôn trọng bản quyền tư liệu, đồng thời giữ giọng văn gần gũi, chân thật đúng với trải nghiệm tự học của chính mình.</p>
+          </div>
+          <div style="padding:16px;border-radius:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);grid-column:1 / -1;">
+            <strong style="display:block;margin-bottom:5px;">5. Sẵn sàng làm hành trang ứng tuyển thực tập &amp; dự án</strong>
+            <p style="font-size:13.5px;color:#cddcf2;">Khi gửi hồ sơ cộng tác tại các đơn vị tổ chức sự kiện hay studio sáng tạo, portfolio này cho thấy cách mình làm việc chỉn chu từ nền tảng quản lý dữ liệu, phối hợp đội nhóm đến tư duy thẩm mỹ và phản biện với công nghệ mới.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="view" id="view-projects" aria-label="Trang Dự án tổng quan">
+    <section class="view" id="view-projects"  aria-label="Trang Dự án tổng quan">
       <div class="section-head" style="margin-top:8px;">
         <div>
           <div class="eyebrow" style="display:flex;"><span class="eyebrow-dot"></span>Tổng hợp sản phẩm học phần</div>
@@ -2460,11 +2609,12 @@
       </div>
 
       <div class="staff-card">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+        <img src="assets/headphones_glass.png" alt="" class="charm-headphones" aria-hidden="true" />
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;padding-right:104px;">
           <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--p-navy-800);">KHUÔNG NHẠC TƯƠNG TÁC • CHỌN NỐT ĐỂ XEM TRACK</span>
           <span style="font-size:12px;color:var(--text-muted);">6 nốt tương ứng 6 bài tập học phần</span>
         </div>
-        <svg class="staff-svg" id="musicalStaff" viewBox="0 0 1000 205" fill="none" aria-label="Khuông nhạc 6 bài tập">
+        <div class="staff-scroll"><svg class="staff-svg" id="musicalStaff" viewBox="0 0 1000 205" fill="none" aria-label="Khuông nhạc 6 bài tập">
           <path d="M24 64 Q260 44 500 62 T976 58" stroke="#9eb3d6" stroke-width="1.6"/>
           <path d="M24 84 Q260 64 500 82 T976 78" stroke="#9eb3d6" stroke-width="1.6"/>
           <path d="M24 104 Q260 84 500 102 T976 98" stroke="#9eb3d6" stroke-width="1.6"/>
@@ -2542,10 +2692,10 @@
           </g>
           <line x1="964" y1="58" x2="964" y2="140" stroke="#1c3358" stroke-width="2"/>
           <line x1="973" y1="58" x2="973" y2="140" stroke="#1c3358" stroke-width="4.5"/>
-        </svg>
+        </svg></div>
         <div class="staff-preview" id="staffPreview">
           <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-            <img src="assets/cd_holo.png" alt="" class="staff-cd-mini" aria-hidden="true" />
+            <img src="assets/note_crystal.png" alt="" class="charm-note" aria-hidden="true" />
             <div style="min-width:0;">
               <div style="font-family:var(--font-mono);font-size:10.5px;color:#b8cae8;" id="spKicker">NOW SELECTED — TRACK 01 / 06 • BÀI TẬP 1 (MỤC 1.4)</div>
               <div style="font-size:14.5px;font-weight:800;color:#fff;" id="spTitle">Thao tác cơ bản với tệp tin và thư mục</div>
@@ -2661,7 +2811,7 @@
 
       <div class="booklet-strip">
         <div class="booklet-left">
-          <img src="assets/cd_holo.png" alt="" class="booklet-cd" aria-hidden="true" />
+          <span class="css-mini-cd" aria-hidden="true"></span>
           <div>
             <div>NOW PLAYING — TRACK 01 / 06</div>
             <div style="font-size:10.5px;font-weight:600;color:var(--p-ink-muted);font-family:var(--font-sans);">Bài tập 1 (mục 1.4) · Chương 1: Máy tính và các thiết bị ngoại vi</div>
@@ -2909,7 +3059,7 @@
 
       <div class="booklet-strip">
         <div class="booklet-left">
-          <img src="assets/cd_holo.png" alt="" class="booklet-cd" aria-hidden="true" />
+          <span class="css-mini-cd t2" aria-hidden="true"></span>
           <div>
             <div>NOW PLAYING — TRACK 02 / 06</div>
             <div style="font-size:10.5px;font-weight:600;color:var(--p-ink-muted);font-family:var(--font-sans);">Bài tập 2 (mục 2.4) · Chương 2: Khai thác dữ liệu và thông tin</div>
@@ -3099,7 +3249,7 @@
 
       <div class="booklet-strip">
         <div class="booklet-left">
-          <img src="assets/cd_holo.png" alt="" class="booklet-cd" aria-hidden="true" />
+          <span class="css-mini-cd t3" aria-hidden="true"></span>
           <div>
             <div>NOW PLAYING — TRACK 03 / 06</div>
             <div style="font-size:10.5px;font-weight:600;color:var(--p-ink-muted);font-family:var(--font-sans);">Bài tập 2 (mục 3.4) · Chương 3: Tổng quan về trí tuệ nhân tạo</div>
@@ -3246,7 +3396,7 @@
 
       <div class="booklet-strip">
         <div class="booklet-left">
-          <img src="assets/cd_holo.png" alt="" class="booklet-cd" aria-hidden="true" />
+          <span class="css-mini-cd t4" aria-hidden="true"></span>
           <div>
             <div>NOW PLAYING — TRACK 04 / 06</div>
             <div style="font-size:10.5px;font-weight:600;color:var(--p-ink-muted);font-family:var(--font-sans);">Bài tập 3 (mục 4.4) · Chương 4: Giao tiếp và hợp tác trong môi trường số</div>
@@ -3398,7 +3548,7 @@
 
       <div class="booklet-strip">
         <div class="booklet-left">
-          <img src="assets/cd_holo.png" alt="" class="booklet-cd" aria-hidden="true" />
+          <span class="css-mini-cd t5" aria-hidden="true"></span>
           <div>
             <div>NOW PLAYING — TRACK 05 / 06</div>
             <div style="font-size:10.5px;font-weight:600;color:var(--p-ink-muted);font-family:var(--font-sans);">Bài tập 2 (mục 5.4) · Chương 5: Sáng tạo nội dung số</div>
@@ -3412,7 +3562,8 @@
         </div>
       </div>
 
-      <div class="navy-card lesson-hero">
+      <div class="navy-card lesson-hero" style="position:relative;overflow:visible;">
+        <img src="assets/camera_y2k.png" alt="" class="charm-camera" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 2 (mục 5.4)</span>
           <span class="pill pill-navy">Chương 5: Sáng tạo nội dung số</span>
@@ -3563,7 +3714,7 @@
 
       <div class="booklet-strip">
         <div class="booklet-left">
-          <img src="assets/cd_holo.png" alt="" class="booklet-cd" aria-hidden="true" />
+          <span class="css-mini-cd t6" aria-hidden="true"></span>
           <div>
             <div>NOW PLAYING — TRACK 06 / 06</div>
             <div style="font-size:10.5px;font-weight:600;color:var(--p-ink-muted);font-family:var(--font-sans);">Bài tập 4 (mục 6.4) · Chương 6: An toàn và liêm chính học thuật</div>
@@ -3693,7 +3844,7 @@
           <h1 class="display-title"><span class="display-underline">NHÌN LẠI HÀNH TRÌNH</span></h1>
           <p class="serif-quote" style="margin-top:14px;max-width:66ch;">“Làm xong chiếc portfolio này giống như gom lại cả một học kỳ nhiều bỡ ngỡ vào một cuốn album xanh dịu mắt — lật lại thấy mình đã đi xa hơn rất nhiều so với ngày đầu loay hoay đổi tên một tệp .txt.”</p>
         </div>
-        <img src="assets/heart_chrome.png" alt="" class="charm-conclusion-heart" aria-hidden="true" />
+        <img src="assets/butterfly_crystal.png" alt="" class="charm-butterfly" aria-hidden="true" />
       </div>
 
       <div class="block-stack">
