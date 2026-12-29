@@ -4345,7 +4345,31 @@
        3. INTERACTIVE VINYL PLAYER (Web Audio dreamy Rhodes chords)
        ===================================================== */
     const YT_VIDEO_ID = 'O3pj32O5WN4';
-    let isPlaying = false, isMuted = false, ytPlayer = null, ytReady = false, pendingPlay = false, ytFailed = false;
+    let isPlaying = false, isMuted = false, ytPlayer = null, ytReady = false, pendingPlay = true, ytFailed = false, userPaused = false, unlockArmed = false;
+
+    function disarmAutoUnlock() {
+      if (!unlockArmed) return;
+      unlockArmed = false;
+      ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.removeEventListener(ev, autoUnlockHandler, true));
+    }
+    function autoUnlockHandler(e) {
+      if (userPaused || ytFailed) { disarmAutoUnlock(); return; }
+      if (e.target && e.target.closest && e.target.closest('#vinylPlay, #heroVinyl, #miniVinylBtn, #vinylMute')) return;
+      if (!ytReady || !ytPlayer) { pendingPlay = true; return; }
+      if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+        disarmAutoUnlock();
+        return;
+      }
+      if (!isMuted) ytPlayer.unMute();
+      ytPlayer.setVolume(80);
+      ytPlayer.playVideo();
+      disarmAutoUnlock();
+    }
+    function armAutoUnlock() {
+      if (unlockArmed || userPaused) return;
+      unlockArmed = true;
+      ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, autoUnlockHandler, { capture: true, passive: true }));
+    }
 
     function renderTrackUI(subText) {
       $('#eqBars').classList.toggle('playing', isPlaying);
@@ -4368,7 +4392,7 @@
           width: '1',
           videoId: YT_VIDEO_ID,
           playerVars: {
-            autoplay: 0,
+            autoplay: 1,
             controls: 0,
             disablekb: 1,
             fs: 0,
@@ -4383,15 +4407,24 @@
             onReady: (e) => {
               ytReady = true;
               e.target.setVolume(80);
-              if (pendingPlay) {
+              if (pendingPlay && !userPaused) {
                 pendingPlay = false;
-                if (isMuted) e.target.mute();
+                if (isMuted) e.target.mute(); else e.target.unMute();
                 e.target.playVideo();
+                // Nếu trình duyệt chặn autoplay có tiếng, tự phát ngay ở tương tác đầu tiên
+                setTimeout(() => {
+                  try {
+                    if (!userPaused && e.target.getPlayerState() !== YT.PlayerState.PLAYING) {
+                      armAutoUnlock();
+                    }
+                  } catch { armAutoUnlock(); }
+                }, 900);
               }
             },
             onStateChange: (e) => {
               if (e.data === YT.PlayerState.PLAYING) {
                 isPlaying = true;
+                disarmAutoUnlock();
                 renderTrackUI();
               } else if (e.data === YT.PlayerState.PAUSED) {
                 isPlaying = false;
@@ -4404,6 +4437,7 @@
             onError: () => {
               ytFailed = true;
               isPlaying = false;
+              disarmAutoUnlock();
               renderTrackUI('Không tải được nhạc · bấm ↗');
               showToast('Không thể phát nhúng YouTube lúc này — bấm ↗ để nghe trực tiếp.');
             }
@@ -4421,6 +4455,7 @@
       s.onerror = () => { ytFailed = true; };
       document.head.appendChild(s);
     })();
+    armAutoUnlock();
 
     function togglePlay() {
       if (ytFailed) {
@@ -4429,16 +4464,22 @@
       }
       if (!ytReady || !ytPlayer) {
         pendingPlay = !pendingPlay;
+        userPaused = !pendingPlay;
         isPlaying = pendingPlay;
         renderTrackUI(pendingPlay ? 'Đang tải Wrong Times...' : 'Dangrangto · puppy');
         return;
       }
       if (isPlaying) {
+        userPaused = true;
+        disarmAutoUnlock();
         ytPlayer.pauseVideo();
         isPlaying = false;
         renderTrackUI();
       } else {
+        userPaused = false;
+        disarmAutoUnlock();
         if (isMuted) ytPlayer.mute(); else ytPlayer.unMute();
+        ytPlayer.setVolume(80);
         ytPlayer.playVideo();
         isPlaying = true;
         renderTrackUI();
