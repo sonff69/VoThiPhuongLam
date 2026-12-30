@@ -106,9 +106,6 @@
     }
     body.intro-locked { overflow: hidden; height: 100dvh; }
     @keyframes cobaltFlow { 0%, 100% { opacity: 1; } }
-      50% { background-position: 100% 55%; }
-      100% { background-position: 0% 45%; }
-    }
     img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
@@ -185,19 +182,19 @@
       #custom-snow-cursor {
         position: fixed;
         top: 0; left: 0;
-        width: 28px; height: 28px;
-        margin: -14px 0 0 -14px;
+        width: 26px; height: 26px;
+        margin: -13px 0 0 -13px;
         pointer-events: none;
         z-index: 12000;
         display: grid;
         place-items: center;
         color: #FFFFFF;
         transform: translate3d(-100px, -100px, 0);
-        transition: color 0.2s ease;
         will-change: transform;
+        contain: layout style paint;
       }
-      #custom-snow-cursor svg { width: 24px; height: 24px; animation: spinSlow 9s linear infinite; filter: drop-shadow(0 0 5px rgba(11, 34, 101, 0.55)); }
-      #custom-snow-cursor.hovering svg { transform: scale(1.26); filter: drop-shadow(0 0 9px rgba(186, 230, 253,0.9)); }
+      #custom-snow-cursor svg { width: 24px; height: 24px; stroke: #0B2265; stroke-width: 1.2px; paint-order: stroke fill; }
+      #custom-snow-cursor.hovering svg { transform: scale(1.22) rotate(30deg); }
       #custom-snow-cursor.clicking svg { transform: scale(0.82); }
     }
     @media (hover: none), (pointer: coarse) {
@@ -466,7 +463,6 @@
       position: relative;
       width: 248px; height: 248px;
       animation: spinVinyl 16s linear infinite;
-      filter: drop-shadow(0 18px 34px rgba(6,19,59,0.42));
       cursor: pointer;
       will-change: transform;
     }
@@ -488,8 +484,6 @@
       50% { transform: rotate(1.6deg) translateY(-3px); }
     }
     @keyframes masteringGlow { 0%, 100% { opacity: 1; } }
-      50% { box-shadow: 0 28px 64px -18px rgba(29,78,216,0.58), 0 0 0 1.5px rgba(186,230,253,0.75); }
-    }
     .hobby-sticker { animation: rungRinh 4.8s ease-in-out infinite; will-change: transform; }
     .hobby-sticker:nth-child(2) { animation-delay: 0.7s; animation-duration: 5.2s; }
     .hobby-sticker:nth-child(3) { animation-delay: 1.4s; animation-duration: 4.5s; }
@@ -640,7 +634,7 @@
     @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes floatGentle { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
     @keyframes twinkleSoft { 0%,100% { transform: scale(1) rotate(0deg); opacity: 0.78; } 50% { transform: scale(1.22) rotate(12deg); opacity: 1; } }
-    @keyframes shimmer { 0%, 100% { opacity: 1; } } 100% { background-position: 200% 0; } }
+    @keyframes shimmer { 0%, 100% { opacity: 1; } }
     @keyframes eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
     @keyframes pulseRing { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.88); } }
 
@@ -648,17 +642,13 @@
     .reveal.in { opacity: 1; transform: translateY(0); }
 
     /* 3D Pointer Tilt + Holographic Sheen */
+    .tilt-card:hover { transform: translate3d(0, -3px, 0); }
     .tilt-card {
       position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.25s var(--ease-out), box-shadow 0.3s ease;
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease;
     }
-    .tilt-sheen {
-      position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4;
-      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(125, 211, 252,0.22), transparent 60%);
-      opacity: 0; transition: opacity 0.28s ease;
-    }
-    .tilt-card:hover .tilt-sheen { opacity: 1; }
+    .tilt-sheen { display: none; }
+    
 
     /* Typography & White Frames */
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1D4ED8; margin-bottom: 8px; }
@@ -776,7 +766,6 @@
     .banner-star {
       position: absolute; pointer-events: none;
       color: #BAE6FD;
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248,0.95));
       animation: twinkleSoft var(--d, 3s) ease-in-out infinite;
       animation-delay: var(--dl, 0s);
     }
@@ -786,7 +775,6 @@
       font-size: clamp(2.8rem, 5.2vw, 4rem);
       line-height: 1.05;
       color: #FFFFFF;
-      filter: drop-shadow(0 4px 16px rgba(56, 189, 248,0.55));
       transform: none;
       display: inline-block; position: relative; z-index: 2;
     }
@@ -836,7 +824,6 @@
       position: absolute; right: -14px; top: 6px; width: 92px; height: 146px;
       transform-origin: 68px 22px; transform: rotate(-16deg);
       transition: transform 0.7s var(--ease-spring); z-index: 6; pointer-events: none;
-      filter: drop-shadow(0 6px 12px rgba(6, 19, 59,0.38));
     }
     .sleeve-tonearm.playing { transform: rotate(9deg); }
 
@@ -878,7 +865,7 @@
     .jewel-photo { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.75s var(--ease-out); }
     .jewel-box:hover .jewel-photo { transform: scale(1.04); }
     .jewel-box::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, transparent 42%, rgba(16,32,58,0.22) 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.35); z-index: 2; }
-    .jewel-ecg { position: absolute; bottom: 14px; left: 16%; width: 68%; height: 22px; z-index: 3; opacity: 0.78; filter: drop-shadow(0 0 8px rgba(125, 211, 252,0.85)); pointer-events: none; }
+    .jewel-ecg { position: absolute; bottom: 14px; left: 16%; width: 68%; height: 22px; z-index: 3; opacity: 0.78; pointer-events: none; }
     .slide-dots { display: inline-flex; gap: 6px; align-items: center; margin-left: 10px; }
     .slide-dot { width: 8px; height: 8px; border-radius: 99px; background: rgba(11, 34, 101,0.25); transition: all 0.25s ease; cursor: pointer; }
     .slide-dot.active { width: 22px; background: #1D4ED8; }
@@ -1270,12 +1257,12 @@
       0%, 100% { transform: translateY(-50%) rotate(-3deg); }
       50% { transform: translateY(calc(-50% - 7px)) rotate(1.5deg); }
     }
-    .charm-headphones { position: absolute; right: 16px; top: -86px; width: 92px; pointer-events: none; filter: drop-shadow(0 14px 24px rgba(6, 19, 59,0.34)); animation: floatGentle 5.4s ease-in-out infinite; z-index: 4; }
-    .charm-ticket { position: absolute; right: 20px; top: -28px; width: 132px; transform: rotate(8deg); pointer-events: none; filter: drop-shadow(0 14px 24px rgba(6, 19, 59,0.36)); animation: floatGentle 5.8s ease-in-out infinite; z-index: 4; }
-    .charm-track { position: absolute; right: 24px; top: 50%; width: 112px; max-height: 118px; object-fit: contain; pointer-events: none; filter: drop-shadow(0 14px 24px rgba(8,16,32,0.52)); animation: floatTrack 5.6s ease-in-out infinite; z-index: 4; }
-    .charm-note { width: 46px; flex-shrink: 0; filter: drop-shadow(0 6px 12px rgba(6, 19, 59,0.45)); animation: floatGentle 4.2s ease-in-out infinite; }
-    .charm-cd { width: 98px; height: 98px; margin-left: 14px; animation: spinSlow 18s linear infinite; filter: drop-shadow(0 12px 24px rgba(6, 19, 59,0.38)); pointer-events: none; }
-    .charm-cassette { width: 122px; transform: rotate(7deg); margin: -18px -4px -18px 0; filter: drop-shadow(0 12px 20px rgba(6, 19, 59,0.36)); animation: floatGentle 5.6s ease-in-out infinite; pointer-events: none; }
+    .charm-headphones { position: absolute; right: 16px; top: -86px; width: 92px; pointer-events: none; animation: floatGentle 5.4s ease-in-out infinite; z-index: 4; }
+    .charm-ticket { position: absolute; right: 20px; top: -28px; width: 132px; transform: rotate(8deg); pointer-events: none; animation: floatGentle 5.8s ease-in-out infinite; z-index: 4; }
+    .charm-track { position: absolute; right: 24px; top: 50%; width: 112px; max-height: 118px; object-fit: contain; pointer-events: none; animation: floatTrack 5.6s ease-in-out infinite; z-index: 4; }
+    .charm-note { width: 46px; flex-shrink: 0; animation: floatGentle 4.2s ease-in-out infinite; }
+    .charm-cd { width: 98px; height: 98px; margin-left: 14px; animation: spinSlow 18s linear infinite; pointer-events: none; }
+    .charm-cassette { width: 122px; transform: rotate(7deg); margin: -18px -4px -18px 0; animation: floatGentle 5.6s ease-in-out infinite; pointer-events: none; }
     .charm-cd-wrap { display: inline-flex; align-items: center; }
 
     /* Floating Mini Player (Bottom-Left) + Compact Search Pill (Bottom-Right) */
@@ -3539,32 +3526,7 @@
       btn.textContent = wrap.classList.toggle('expanded') ? 'Thu gọn khung' : 'Mở rộng khung';
     }));
 
-    /* 3D Pointer Tilt + Holographic Sheen (rAF-throttled) */
-    let tiltRaf = 0, lastTiltEvt = null;
-    document.addEventListener('mousemove', (e) => {
-      if (reducedMotion || window.innerWidth < 800) return;
-      lastTiltEvt = e;
-      if (tiltRaf) return;
-      tiltRaf = requestAnimationFrame(() => {
-        tiltRaf = 0;
-        const ev = lastTiltEvt;
-        const card = ev && ev.target && ev.target.closest ? ev.target.closest('.tilt-card') : null;
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        const x = ev.clientX - r.left, y = ev.clientY - r.top;
-        const rx = ((y / r.height) - 0.5) * -4.2;
-        const ry = ((x / r.width) - 0.5) * 4.2;
-        card.style.transform = `perspective(920px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-        card.style.setProperty('--mx', `${(x / r.width) * 100}%`);
-        card.style.setProperty('--my', `${(y / r.height) * 100}%`);
-      });
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => $$('.tilt-card').forEach(c => c.style.transform = ''), true);
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.classList && e.target.classList.contains('tilt-card') && !e.target.contains(e.relatedTarget)) {
-        e.target.style.transform = '';
-      }
-    });
+    /* Lightweight CSS hover lift on .tilt-card (zero mousemove/layout thrashing) */
 
     /* =====================================================
        2. CHILL SINGLE-CANVAS SNOWFALL (Lightweight 60 FPS Bokeh + Crystals + Notes)
@@ -3702,16 +3664,25 @@
     (function initSnowCursor() {
       const cur = $('#custom-snow-cursor');
       if (!cur || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      let cx = -100, cy = -100, lastTarget = null, curRaf = 0;
-      document.addEventListener('mousemove', (e) => {
-        cx = e.clientX; cy = e.clientY; lastTarget = e.target;
-        if (!curRaf) {
-          curRaf = requestAnimationFrame(() => {
-            curRaf = 0;
-            cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-            const isHot = !!(lastTarget && lastTarget.closest && lastTarget.closest('button, a, [role="button"], .chapter-chip, .b-chip, .source-card, .principle-card, .tree-node, .report-fig'));
-            cur.classList.toggle('hovering', isHot);
-          });
+      let lastHover = false, hoverQueued = false, lastTarget = null;
+      const HOT_SEL = 'button, a, [role="button"], .chapter-chip, .b-chip, .source-card, .principle-card, .tree-node, .report-fig';
+      // Direct translate3d on pointermove = 0-frame lag!
+      document.addEventListener('pointermove', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        cur.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        if (e.target !== lastTarget) {
+          lastTarget = e.target;
+          if (!hoverQueued) {
+            hoverQueued = true;
+            requestAnimationFrame(() => {
+              hoverQueued = false;
+              const isHot = !!(lastTarget && lastTarget.closest && lastTarget.closest(HOT_SEL));
+              if (isHot !== lastHover) {
+                lastHover = isHot;
+                cur.classList.toggle('hovering', isHot);
+              }
+            });
+          }
         }
       }, { passive: true });
       document.addEventListener('pointerdown', (e) => {
