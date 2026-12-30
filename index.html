@@ -267,16 +267,13 @@
     .intro-peeking-vinyl {
       position: absolute;
       top: 50%;
-      width: 440px; height: 440px;
-      margin-top: -220px;
+      width: 460px; height: 460px;
+      margin-top: -230px;
       border-radius: 50%;
-      background:
-        conic-gradient(from 40deg, rgba(255,255,255,0.18) 0deg, transparent 35deg, transparent 150deg, rgba(166,188,226,0.16) 185deg, transparent 225deg),
-        repeating-radial-gradient(circle at center, #101522 0px, #101522 3px, #223454 4.2px, #0a1124 6px);
-      border: 3px solid rgba(202,216,238,0.22);
-      box-shadow: 0 0 60px rgba(124,154,208,0.22);
+      background: url('assets/vinyl_audiophile.png?v=3') center / contain no-repeat;
+      filter: drop-shadow(0 0 42px rgba(124,154,208,0.28));
       animation: spinSlow 24s linear infinite;
-      opacity: 0.72;
+      opacity: 0.88;
     }
     .intro-door-left .intro-peeking-vinyl { left: -240px; }
     .intro-door-right .intro-peeking-vinyl { right: -240px; animation-direction: reverse; }
@@ -294,14 +291,13 @@
     .intro-light-sway {
       display: flex; flex-direction: column; align-items: center;
       transform-origin: top center;
-      animation: bulbSway 5s ease-in-out infinite;
+      animation: bulbSway 5.4s ease-in-out infinite;
     }
-    .intro-light-wire { width: 1.5px; height: var(--wh, 46px); background: rgba(202,216,238,0.45); }
-    .intro-light-bulb {
-      width: 14px; height: 14px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #FFFFFF, #A6BCE2 65%, #2F4D80);
-      box-shadow: 0 0 18px 5px rgba(166,188,226,0.65);
-      animation: bulbGlow 3s ease-in-out infinite;
+    .intro-light-wire { width: 1.2px; height: var(--wh, 42px); background: linear-gradient(180deg, rgba(202,216,238,0.25), rgba(202,216,238,0.65)); }
+    .intro-light-lantern {
+      width: 30px; height: auto; display: block; margin-top: -2px;
+      filter: drop-shadow(0 0 18px rgba(196,216,252,0.55));
+      animation: bulbGlow 3.6s ease-in-out infinite;
     }
     @keyframes bulbSway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
     @keyframes bulbGlow { 0%,100% { opacity: 0.78; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.14); } }
@@ -382,11 +378,8 @@
       position: relative;
       width: 100%; height: 100%;
       border-radius: 50%;
-      background:
-        conic-gradient(from 30deg, rgba(255,255,255,0.22) 0deg, transparent 36deg, transparent 150deg, rgba(166,188,226,0.22) 185deg, transparent 225deg),
-        repeating-radial-gradient(circle at center, #070d1f 0px, #070d1f 2.4px, #223454 3.5px, #142038 5px);
-      border: 4px solid rgba(202,216,238,0.45);
-      box-shadow: 0 28px 70px rgba(0,0,0,0.55), 0 0 60px rgba(124,154,208,0.30);
+      background: url('assets/vinyl_audiophile.png?v=3') center / contain no-repeat;
+      filter: drop-shadow(0 28px 64px rgba(0,0,0,0.55)) drop-shadow(0 0 42px rgba(124,154,208,0.26));
       display: grid;
       place-items: center;
     }
@@ -456,7 +449,7 @@
 
     .angler-boat {
       position: absolute;
-      bottom: 108px;
+      bottom: 92px;
       z-index: 9;
       pointer-events: auto;
       cursor: pointer;
@@ -464,20 +457,29 @@
       flex-direction: column;
       align-items: center;
       transition: left 1.1s var(--ease-out);
-      animation: boatBob 3.4s ease-in-out infinite;
+      animation: boatBob 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 12px 22px rgba(8,16,32,0.52));
     }
-    @keyframes boatBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2.5deg); } }
+    .angler-boat img { display: block; width: 128px; height: auto; pointer-events: none; user-select: none; }
+    .angler-boat#anglerRight img { width: 136px; }
+    .sky-flyer img { display: block; width: 106px; height: auto; pointer-events: none; user-select: none; }
+    .sky-flyer#flyerRight img { width: 120px; }
+    .sky-cloud-obj img { display: block; width: 112px; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 6px 18px rgba(166,188,226,0.38)); }
+    @keyframes boatBob { 0%,100% { transform: translateY(0) rotate(-1.6deg); } 50% { transform: translateY(-7px) rotate(1.8deg); } }
     .angler-hook-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; }
     .wave-catch-note {
       position: absolute;
       width: 34px; height: 34px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #FFFFFF, #A6BCE2 65%, #2F4D80);
-      color: #1C3358;
-      font-weight: 800;
-      font-size: 16px;
+      background: rgba(235, 243, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.2px solid rgba(226, 238, 255, 0.62);
+      color: #F4F7FC;
+      font-weight: 700;
+      font-size: 15px;
       display: grid; place-items: center;
-      box-shadow: 0 0 18px rgba(166,188,226,0.85);
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.42), 0 0 18px rgba(166,188,226,0.45);
       animation: floatGentle 2.8s ease-in-out infinite;
       z-index: 7;
       transition: transform 0.25s ease, opacity 0.25s ease;
@@ -1451,11 +1453,11 @@
     <div class="intro-door-right"><div class="intro-peeking-vinyl"></div></div>
 
     <div class="intro-lights">
-      <div class="intro-light-sway" style="--wh:42px;animation-delay:0s;"><div class="intro-light-wire"></div><div class="intro-light-bulb"></div></div>
-      <div class="intro-light-sway" style="--wh:68px;animation-delay:0.8s;"><div class="intro-light-wire"></div><div class="intro-light-bulb"></div></div>
-      <div class="intro-light-sway" style="--wh:36px;animation-delay:1.5s;"><div class="intro-light-wire"></div><div class="intro-light-bulb"></div></div>
-      <div class="intro-light-sway" style="--wh:60px;animation-delay:0.4s;"><div class="intro-light-wire"></div><div class="intro-light-bulb"></div></div>
-      <div class="intro-light-sway" style="--wh:46px;animation-delay:1.2s;"><div class="intro-light-wire"></div><div class="intro-light-bulb"></div></div>
+      <div class="intro-light-sway" style="--wh:24px;animation-delay:0s;"><div class="intro-light-wire"></div><img src="assets/intro_lantern.png?v=5" alt="" class="intro-light-lantern" aria-hidden="true" /></div>
+      <div class="intro-light-sway" style="--wh:52px;animation-delay:0.8s;"><div class="intro-light-wire"></div><img src="assets/intro_lantern.png?v=5" alt="" class="intro-light-lantern" style="width:26px;" aria-hidden="true" /></div>
+      <div class="intro-light-sway" style="--wh:18px;animation-delay:1.5s;"><div class="intro-light-wire"></div><img src="assets/intro_lantern.png?v=5" alt="" class="intro-light-lantern" style="width:24px;" aria-hidden="true" /></div>
+      <div class="intro-light-sway" style="--wh:46px;animation-delay:0.4s;"><div class="intro-light-wire"></div><img src="assets/intro_lantern.png?v=5" alt="" class="intro-light-lantern" style="width:26px;" aria-hidden="true" /></div>
+      <div class="intro-light-sway" style="--wh:28px;animation-delay:1.2s;"><div class="intro-light-wire"></div><img src="assets/intro_lantern.png?v=5" alt="" class="intro-light-lantern" aria-hidden="true" /></div>
     </div>
 
     <div class="angler-score-pill">🎣 Điểm bắt nốt: <span id="anglerScore">0</span> ♪ <span class="intro-score-hint">· Bấm mây/nhân vật trên hoặc thuyền câu dưới để chơi!</span></div>
@@ -1463,26 +1465,10 @@
     <div class="intro-sky-layer" id="introSky">
       <svg id="intro-sky-beams"></svg>
       <button class="sky-flyer sky-flyer-left" id="flyerLeft" aria-label="Bắn tan mây bên trái">
-        <svg width="78" height="68" viewBox="0 0 88 76" fill="none">
-          <path class="sky-wing" d="M22 36 C2 20, 4 4, 28 24 Z" fill="#E7EEF9" opacity="0.88" stroke="#A6BCE2" stroke-width="1.5"/>
-          <path class="sky-wing" d="M62 36 C82 20, 80 4, 56 24 Z" fill="#E7EEF9" opacity="0.88" stroke="#A6BCE2" stroke-width="1.5"/>
-          <ellipse cx="42" cy="52" rx="28" ry="12" fill="#CAD8EE" opacity="0.85"/>
-          <circle cx="42" cy="28" r="14" fill="#2F4D80" stroke="#E7EEF9" stroke-width="2.5"/>
-          <circle cx="37" cy="26" r="2.2" fill="#fff"/><circle cx="47" cy="26" r="2.2" fill="#fff"/>
-          <path d="M38 33 Q42 36 46 33" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-          <text x="58" y="20" fill="#CAD8EE" font-size="16" font-weight="700">♪</text>
-        </svg>
+        <img src="assets/intro_flyer_left.png?v=5" alt="" aria-hidden="true" />
       </button>
       <button class="sky-flyer sky-flyer-right" id="flyerRight" aria-label="Bắn tan mây bên phải">
-        <svg width="78" height="68" viewBox="0 0 88 76" fill="none">
-          <path class="sky-wing" d="M26 36 C6 18, 8 4, 32 24 Z" fill="#CAD8EE" opacity="0.9" stroke="#FFFFFF" stroke-width="1.5"/>
-          <path class="sky-wing" d="M62 36 C82 18, 80 4, 56 24 Z" fill="#CAD8EE" opacity="0.9" stroke="#FFFFFF" stroke-width="1.5"/>
-          <circle cx="44" cy="40" r="18" fill="#1C3358" stroke="#A6BCE2" stroke-width="2.5"/>
-          <circle cx="44" cy="40" r="6" fill="#7C9AD0"/>
-          <rect x="26" y="42" width="44" height="5" rx="2.5" transform="rotate(-24 44 44)" fill="#E7EEF9"/>
-          <circle cx="44" cy="20" r="9" fill="#FFFFFF" stroke="#7C9AD0" stroke-width="2"/>
-          <circle cx="41" cy="19" r="1.6" fill="#1C3358"/><circle cx="47" cy="19" r="1.6" fill="#1C3358"/>
-        </svg>
+        <img src="assets/intro_flyer_right.png?v=5" alt="" aria-hidden="true" />
       </button>
     </div>
 
@@ -1518,21 +1504,11 @@
     <div class="intro-ocean-wave" id="introOcean">
       <canvas class="angler-hook-canvas" id="anglerCanvas"></canvas>
       <div id="waveCatchableNotes"></div>
-      <button class="angler-boat" id="anglerLeft" style="left:16%;" aria-label="Thả câu bên trái">
-        <svg width="56" height="46" viewBox="0 0 64 52" fill="none">
-          <path d="M8 32 Q32 48 56 32 Q44 40 32 40 Q20 40 8 32 Z" fill="#E7EEF9" stroke="#A6BCE2" stroke-width="2"/>
-          <circle cx="32" cy="20" r="10" fill="#2F4D80" stroke="#FFFFFF" stroke-width="2"/>
-          <circle cx="29" cy="19" r="1.6" fill="#fff"/><circle cx="35" cy="19" r="1.6" fill="#fff"/>
-          <path d="M38 22 L54 12" stroke="#CAD8EE" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
+      <button class="angler-boat" id="anglerLeft" style="left:14%;" aria-label="Thả câu bên trái">
+        <img src="assets/intro_angler_left.png?v=5" alt="" aria-hidden="true" />
       </button>
-      <button class="angler-boat" id="anglerRight" style="left:76%;animation-delay:1.1s;" aria-label="Thả câu bên phải">
-        <svg width="56" height="46" viewBox="0 0 64 52" fill="none">
-          <path d="M8 32 Q32 48 56 32 Q44 40 32 40 Q20 40 8 32 Z" fill="#CAD8EE" stroke="#FFFFFF" stroke-width="2"/>
-          <circle cx="32" cy="20" r="10" fill="#1C3358" stroke="#A6BCE2" stroke-width="2"/>
-          <circle cx="29" cy="19" r="1.6" fill="#fff"/><circle cx="35" cy="19" r="1.6" fill="#fff"/>
-          <path d="M26 22 L10 12" stroke="#E7EEF9" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
+      <button class="angler-boat" id="anglerRight" style="left:74%;animation-delay:1.1s;" aria-label="Thả câu bên phải">
+        <img src="assets/intro_angler_right.png?v=5" alt="" aria-hidden="true" />
       </button>
       <svg class="wave-layer wave-l1" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,70 C240,10 480,120 720,65 C960,10 1200,110 1440,60 L1440,160 L0,160 Z" fill="#7C9AD0"/></svg>
       <svg class="wave-layer wave-l2" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,85 C260,35 500,135 760,78 C1020,25 1220,120 1440,76 L1440,160 L0,160 Z" fill="#2F4D80"/></svg>
@@ -3798,7 +3774,7 @@
       el.className = 'sky-cloud-obj spawn';
       el.style.left = xPct + '%'; el.style.top = yPct + '%';
       el.setAttribute('aria-label', 'Bắn tan mây');
-      el.innerHTML = `<div class="cloud-inner"><svg width="56" height="32" viewBox="0 0 64 36" fill="none"><path d="M18 30 H48 C56 30 60 20 51 16 C49 7 35 4 28 11 C19 9 11 16 14 23 C8 25 10 30 18 30 Z" fill="rgba(232,239,250,0.9)" stroke="#A6BCE2" stroke-width="2"/></svg></div>`;
+      el.innerHTML = `<div class="cloud-inner"><img src="assets/intro_cloud.png?v=5" alt="" aria-hidden="true" /></div>`;
       el.addEventListener('click', () => meltCloud(el, Math.random() > 0.5 ? 'flyerLeft' : 'flyerRight'));
       skyLayer.appendChild(el);
       skyClouds.push(el);
