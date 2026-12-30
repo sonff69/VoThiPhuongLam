@@ -212,13 +212,13 @@
     .corner-spin-stamp {
       position: fixed;
       top: 96px;
-      right: 16px;
-      width: 68px;
-      height: 68px;
+      right: 12px;
+      width: 60px;
+      height: 60px;
       z-index: 105;
       pointer-events: auto;
       cursor: pointer;
-      filter: drop-shadow(0 8px 18px rgba(14,27,49,0.4));
+      filter: drop-shadow(0 8px 18px rgba(14,27,49,0.38));
       transition: transform 0.3s var(--ease-spring);
     }
     .corner-spin-stamp:hover { transform: scale(1.12); }
@@ -226,11 +226,11 @@
     .corner-spin-stamp .stamp-center-note {
       position: absolute; inset: 0;
       display: grid; place-items: center;
-      color: #FFFFFF; font-size: 20px; font-weight: 700;
+      color: #FFFFFF; font-size: 18px; font-weight: 700;
       text-shadow: 0 0 10px rgba(124,154,208,0.9);
       pointer-events: none;
     }
-    @media (max-width: 900px) { .corner-spin-stamp { display: none; } }
+    @media (max-width: 1360px) { .corner-spin-stamp { display: none; } }
 
     /* =========================================================
        FULLSCREEN GATEFOLD INTRO (With Sky Flyers + 2 Note Anglers!)
@@ -823,7 +823,7 @@
       animation: twinkleSoft var(--d, 3s) ease-in-out infinite;
       animation-delay: var(--dl, 0s);
     }
-    .banner-eyebrow { font-family: var(--font-mono); font-size: 10.3px; letter-spacing: 0.17em; text-transform: uppercase; color: #CAD8EE; margin-bottom: 5px; padding-right: 22px; position: relative; z-index: 2; }
+    .banner-eyebrow { font-family: var(--font-mono); font-size: 10.2px; letter-spacing: 0.14em; text-transform: uppercase; color: #CAD8EE; margin-bottom: 5px; padding-right: 34px; position: relative; z-index: 2; }
     .banner-script {
       font-family: var(--font-script);
       font-size: clamp(2.8rem, 5.2vw, 4rem);
@@ -917,14 +917,11 @@
     .concept-bar-foot { border-bottom: 0; border-top: 1px solid #CAD8EE; }
     .concept-slide { display: none; padding: 28px 30px; }
     .concept-slide.active { display: block; animation: viewEnter 0.35s var(--ease-out); }
-    .jewel-box { position: relative; width: min(296px, 100%); aspect-ratio: 1; margin: 0 auto; border-radius: 28px; background: linear-gradient(145deg, #10203A 0%, #1C3358 55%, #2F4D80 100%); border: 1.5px solid rgba(202,216,238,0.4); box-shadow: var(--shadow-navy); display: grid; place-items: center; overflow: hidden; }
-    .jewel-ring { position: absolute; border-radius: 50%; border: 1.5px dashed rgba(202,216,238,0.36); pointer-events: none; }
-    .jewel-ring.r1 { width: 72%; height: 72%; animation: spinSlow 24s linear infinite; }
-    .jewel-ring.r2 { width: 90%; height: 90%; border-style: solid; border-color: rgba(124,154,208,0.28); animation: pulseScale 3.6s ease-in-out infinite; }
-    @keyframes pulseScale { 0%,100% { transform: scale(0.94); opacity: 0.55; } 50% { transform: scale(1.04); opacity: 1; } }
-    .jewel-heart { width: 58%; z-index: 2; filter: drop-shadow(0 0 24px rgba(124,154,208,0.7)); animation: floatGentle 4.2s ease-in-out infinite; }
-    .jewel-note { position: absolute; color: #CAD8EE; font-size: 17px; z-index: 3; animation: twinkleSoft 3s ease-in-out infinite; }
-    .jewel-ecg { position: absolute; bottom: 18px; left: 14%; width: 72%; height: 26px; z-index: 3; filter: drop-shadow(0 0 8px #7C9AD0); }
+    .jewel-box { position: relative; width: min(304px, 100%); aspect-ratio: 1; margin: 0 auto; border-radius: 26px; background: #10203A; border: 1.5px solid rgba(202,216,238,0.45); box-shadow: var(--shadow-navy); display: grid; place-items: center; overflow: hidden; }
+    .jewel-photo { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.75s var(--ease-out); }
+    .jewel-box:hover .jewel-photo { transform: scale(1.04); }
+    .jewel-box::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, transparent 42%, rgba(16,32,58,0.22) 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.35); z-index: 2; }
+    .jewel-ecg { position: absolute; bottom: 14px; left: 16%; width: 68%; height: 22px; z-index: 3; opacity: 0.78; filter: drop-shadow(0 0 8px rgba(166,188,226,0.85)); pointer-events: none; }
     .slide-dots { display: inline-flex; gap: 6px; align-items: center; margin-left: 10px; }
     .slide-dot { width: 8px; height: 8px; border-radius: 99px; background: rgba(28,51,88,0.25); transition: all 0.25s ease; cursor: pointer; }
     .slide-dot.active { width: 22px; background: #2F4D80; }
@@ -1076,13 +1073,13 @@
     .css-mini-cd.t5 { filter: hue-rotate(28deg); }
     .css-mini-cd.t6 { filter: hue-rotate(-8deg); }
 
-    .lesson-nav-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .lesson-nav-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; padding-right: 68px; }
     .breadcrumb { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: #3a5075; }
     .breadcrumb button { color: #1C3358; text-decoration: underline; text-underline-offset: 3px; }
-    .lesson-hero { padding: 28px 30px; margin-bottom: 22px; overflow: visible; }
+    .lesson-hero { position: relative; padding: 28px 164px 28px 30px; margin-bottom: 22px; overflow: visible; }
     .lesson-hero-top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .lesson-hero h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.8vw, 2.15rem); font-weight: 700; color: #FFFFFF; }
-    .lesson-hero p { margin-top: 10px; color: #DCE5F5; font-size: 14.4px; max-width: 78ch; }
+    .lesson-hero p { margin-top: 10px; color: #DCE5F5; font-size: 14.4px; max-width: 72ch; }
     .lesson-pager { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(28,51,88,0.24); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
     /* PDF Viewer */
@@ -1311,13 +1308,17 @@
       100% { transform: scale(1) rotate(-8deg); opacity: 1; }
     }
 
-    /* Unique Floating Charms (NO cherry blossoms, NO butterfly!) */
-    .charm-headphones { position: absolute; right: 16px; top: -82px; width: 84px; pointer-events: none; filter: drop-shadow(0 12px 22px rgba(14,27,49,0.34)); animation: floatGentle 5.4s ease-in-out infinite; z-index: 4; }
-    .charm-ticket { position: absolute; right: 20px; top: -26px; width: 118px; transform: rotate(9deg); pointer-events: none; filter: drop-shadow(0 14px 24px rgba(14,27,49,0.42)); animation: floatGentle 5.8s ease-in-out infinite; z-index: 4; }
-    .charm-camera { position: absolute; right: 24px; bottom: -18px; width: 102px; transform: rotate(-6deg); pointer-events: none; filter: drop-shadow(0 12px 22px rgba(14,27,49,0.44)); animation: floatGentle 5.5s ease-in-out infinite; z-index: 4; }
-    .charm-note { width: 42px; flex-shrink: 0; filter: drop-shadow(0 6px 12px rgba(14,27,49,0.45)); animation: floatGentle 4.2s ease-in-out infinite; }
-    .charm-cd { width: 96px; height: 96px; margin-left: 14px; animation: spinSlow 18s linear infinite; filter: drop-shadow(0 12px 24px rgba(14,27,49,0.4)); pointer-events: none; }
-    .charm-cassette { width: 116px; transform: rotate(8deg); margin: -18px -6px -18px 0; filter: drop-shadow(0 12px 20px rgba(14,27,49,0.4)); animation: floatGentle 5.6s ease-in-out infinite; pointer-events: none; }
+    /* Fine-Art Editorial Still-Life Objects */
+    @keyframes floatTrack {
+      0%, 100% { transform: translateY(-50%) rotate(-3deg); }
+      50% { transform: translateY(calc(-50% - 7px)) rotate(1.5deg); }
+    }
+    .charm-headphones { position: absolute; right: 16px; top: -86px; width: 92px; pointer-events: none; filter: drop-shadow(0 14px 24px rgba(14,27,49,0.34)); animation: floatGentle 5.4s ease-in-out infinite; z-index: 4; }
+    .charm-ticket { position: absolute; right: 20px; top: -28px; width: 132px; transform: rotate(8deg); pointer-events: none; filter: drop-shadow(0 14px 24px rgba(14,27,49,0.36)); animation: floatGentle 5.8s ease-in-out infinite; z-index: 4; }
+    .charm-track { position: absolute; right: 24px; top: 50%; width: 112px; max-height: 118px; object-fit: contain; pointer-events: none; filter: drop-shadow(0 14px 24px rgba(8,16,32,0.52)); animation: floatTrack 5.6s ease-in-out infinite; z-index: 4; }
+    .charm-note { width: 46px; flex-shrink: 0; filter: drop-shadow(0 6px 12px rgba(14,27,49,0.45)); animation: floatGentle 4.2s ease-in-out infinite; }
+    .charm-cd { width: 98px; height: 98px; margin-left: 14px; animation: spinSlow 18s linear infinite; filter: drop-shadow(0 12px 24px rgba(14,27,49,0.38)); pointer-events: none; }
+    .charm-cassette { width: 122px; transform: rotate(7deg); margin: -18px -4px -18px 0; filter: drop-shadow(0 12px 20px rgba(14,27,49,0.36)); animation: floatGentle 5.6s ease-in-out infinite; pointer-events: none; }
     .charm-cd-wrap { display: inline-flex; align-items: center; }
 
     /* Floating Mini Player (Bottom-Left) + Compact Search Pill (Bottom-Right) */
@@ -1398,7 +1399,7 @@
       .sleeve-stage { padding: 12px 46px 14px 4px; width: min(300px, 100%); }
       .sleeve-vinyl { width: 184px; height: 184px; margin-top: -92px; }
       .sleeve-tonearm { width: 68px; height: 108px; }
-      .charm-headphones, .charm-ticket, .charm-camera, .charm-cd, .charm-cassette { display: none; }
+      .charm-headphones, .charm-ticket, .charm-track, .charm-cd, .charm-cassette { display: none; }
       .snow-toggle-btn span.lbl { display: none; }
       .floating-player { left: 10px; bottom: 10px; padding: 5px 6px; gap: 6px; }
       .fp-meta, .fp-mute, .floating-player a { display: none !important; }
@@ -1602,14 +1603,14 @@
           <div>
             <div class="hero-top-pill"><span class="pulse-dot"></span>VNU-SIS • QUẢN LÝ GIẢI TRÍ &amp; SỰ KIỆN • 2026</div>
             <div class="hero-navy-banner" style="overflow:visible;">
-              <img src="assets/blossom_sprig.png" alt="" style="position:absolute;top:-34px;right:-36px;width:86px;z-index:4;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(14,27,49,0.22));animation:floatGentle 6.4s ease-in-out infinite;" aria-hidden="true" />
+              <img src="assets/blossom_sprig.png?v=3" alt="" style="position:absolute;top:-42px;right:-42px;width:82px;z-index:4;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(14,27,49,0.22));animation:floatGentle 6.4s ease-in-out infinite;" aria-hidden="true" />
               <span class="banner-star" style="top:46px;left:18px;font-size:16px;--d:2.8s;">✦</span>
               <span class="banner-star" style="top:44px;right:20px;font-size:20px;--d:3.4s;--dl:0.6s;">★</span>
               <span class="banner-star" style="bottom:18px;left:42px;font-size:14px;--d:2.4s;--dl:1.1s;">✧</span>
               <span class="banner-star" style="bottom:20px;right:26px;font-size:16px;--d:3.8s;--dl:0.3s;">✦</span>
               <span class="banner-star" style="top:72%;left:14px;font-size:11px;--d:3.1s;--dl:1.5s;">★</span>
               <div class="banner-eyebrow">Digital Album Portfolio • Nhập môn Công nghệ số</div>
-              <div class="banner-script" style="font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:clamp(2.2rem,4vw,3.15rem);position:relative;display:inline-block;">trái tim lành lặn<img src="assets/sparkle_chrome.png" alt="" style="position:absolute;top:-12px;right:-34px;width:32px;pointer-events:none;animation:twinkleSoft 3.6s ease-in-out infinite;" aria-hidden="true" /></div>
+              <div class="banner-script" style="font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:clamp(2.2rem,4vw,3.15rem);position:relative;display:inline-block;">trái tim lành lặn<img src="assets/sparkle_silver.png?v=3" alt="" style="position:absolute;top:-16px;right:-40px;width:36px;pointer-events:none;filter:drop-shadow(0 4px 10px rgba(8,16,32,0.45));animation:twinkleSoft 3.6s ease-in-out infinite;" aria-hidden="true" /></div>
               <svg class="banner-swash" viewBox="0 0 260 14" fill="none" aria-hidden="true">
                 <path d="M8 10 C80 2, 180 2, 252 10" stroke="#A6BCE2" stroke-width="2.2" stroke-linecap="round"/>
                 <path d="M52 12 C108 6, 152 6, 208 12" stroke="#E7EEF9" stroke-width="1.2" stroke-linecap="round"/>
@@ -1642,40 +1643,10 @@
           </div>
 
           <div class="sleeve-stage">
-            <img src="assets/heart_chrome.png" alt="" style="position:absolute;top:-26px;left:-26px;width:66px;z-index:7;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(14,27,49,0.3));animation:floatGentle 4.6s ease-in-out infinite;" aria-hidden="true" />
-            <img src="assets/snowflake_crystal.png" alt="" style="position:absolute;bottom:-12px;left:-18px;width:54px;z-index:7;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(14,27,49,0.28));animation:spinSlow 22s linear infinite;" aria-hidden="true" />
+            <img src="assets/heart_silver.png?v=3" alt="" style="position:absolute;top:-28px;left:-26px;width:68px;z-index:7;pointer-events:none;filter:drop-shadow(0 12px 20px rgba(14,27,49,0.34));animation:floatGentle 4.6s ease-in-out infinite;" aria-hidden="true" />
+            <img src="assets/snowflake_filigree.png?v=3" alt="" style="position:absolute;bottom:-22px;left:-32px;width:58px;z-index:7;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(14,27,49,0.32));animation:spinSlow 26s linear infinite;" aria-hidden="true" />
             <div class="sleeve-vinyl" id="heroVinyl" role="button" tabindex="0" aria-label="Phát hoặc tạm dừng Wrong Times">
-              <svg class="sleeve-vinyl-spin" viewBox="0 0 260 260">
-                <defs>
-                  <radialGradient id="vg" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#111827"/><stop offset="60%" stop-color="#0f172a"/><stop offset="100%" stop-color="#060c1f"/>
-                  </radialGradient>
-                  <linearGradient id="blueGuitar" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#7C9AD0"/><stop offset="100%" stop-color="#2F4D80"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="130" cy="130" r="126" fill="url(#vg)" stroke="#A6BCE2" stroke-width="2" stroke-opacity="0.45"/>
-                <circle cx="130" cy="130" r="114" fill="none" stroke="#334155" stroke-width="1"/>
-                <circle cx="130" cy="130" r="102" fill="none" stroke="#2A4675" stroke-width="1.2"/>
-                <circle cx="130" cy="130" r="90" fill="none" stroke="#334155" stroke-width="1"/>
-                <circle cx="130" cy="130" r="78" fill="none" stroke="#2A4675" stroke-width="1.2"/>
-                <circle cx="130" cy="130" r="66" fill="none" stroke="#334155" stroke-width="1"/>
-                <circle cx="130" cy="130" r="46" fill="#2F4D80" stroke="#E7EEF9" stroke-width="3"/>
-                <text x="130" y="106" text-anchor="middle" fill="#E7EEF9" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" letter-spacing="1.2">VNU-SIS</text>
-                <text x="130" y="156" text-anchor="middle" fill="#CAD8EE" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700">33 RPM</text>
-                <circle cx="130" cy="130" r="8" fill="#1C3358" stroke="#CAD8EE" stroke-width="2"/>
-                <polygon points="56,42 62,56 77,57 65,67 69,81 56,73 43,81 47,67 35,57 50,56" fill="#3E5F94" stroke="#E7EEF9" stroke-width="2"/>
-                <path d="M196,42 L200,56 L214,60 L200,64 L196,78 L192,64 L178,60 L192,56 Z" fill="#A6BCE2" stroke="#FFFFFF" stroke-width="1.5"/>
-                <g transform="translate(178,162) rotate(40)">
-                  <rect x="-4" y="-34" width="8" height="36" rx="2" fill="#E7EEF9"/>
-                  <ellipse cx="0" cy="14" rx="14" ry="20" fill="url(#blueGuitar)" stroke="#E7EEF9" stroke-width="2"/>
-                  <circle cx="0" cy="12" r="4.5" fill="#1C3358"/>
-                </g>
-                <g transform="translate(66,192) rotate(-24)">
-                  <rect x="-26" y="-12" width="52" height="24" rx="12" fill="#1C3358" stroke="#CAD8EE" stroke-width="2"/>
-                  <text x="0" y="5" text-anchor="middle" fill="#A6BCE2" font-family="Lora, Georgia, serif" font-style="italic" font-size="16">Rock</text>
-                </g>
-              </svg>
+              <img src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than 12-inch Trái Tim Lành Lặn" class="sleeve-vinyl-spin" style="width:100%;height:100%;object-fit:contain;display:block;" />
             </div>
             <svg class="sleeve-tonearm" id="vinylArm" viewBox="0 0 110 175" fill="none" aria-hidden="true">
               <circle cx="80" cy="24" r="16" fill="#1C3358" stroke="#CAD8EE" stroke-width="2.5"/>
@@ -1739,21 +1710,8 @@
         <div class="concept-slide active" data-cslide="0">
           <div class="grid-2" style="align-items:center;gap:30px;">
             <div class="jewel-box">
-              <div class="jewel-ring r1"></div>
-              <div class="jewel-ring r2"></div>
-              <span class="jewel-note" style="top:20px;left:28px;">♪</span>
-              <span class="jewel-note" style="top:34px;right:30px;animation-delay:0.8s;">♫</span>
-              <span class="jewel-note" style="bottom:56px;left:24px;animation-delay:1.4s;">♬</span>
-              <svg class="jewel-heart" viewBox="0 0 200 180" fill="none">
-                <defs>
-                  <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#E7EEF9"/><stop offset="45%" stop-color="#7C9AD0"/><stop offset="100%" stop-color="#2F4D80"/>
-                  </linearGradient>
-                </defs>
-                <path d="M100 162 C25 112, 12 46, 56 26 C80 15, 96 32, 100 46 C104 32, 120 15, 144 26 C188 46, 175 112, 100 162 Z" fill="url(#hg)" stroke="#FFFFFF" stroke-width="3"/>
-                <path d="M36 92 H70 L82 68 L96 116 L110 62 L124 102 L134 92 H164" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <svg class="jewel-ecg" viewBox="0 0 220 28" fill="none"><path d="M0 14 H56 L66 6 L76 22 L86 4 L96 24 L106 14 H140 L150 9 L160 19 L170 14 H220" stroke="#A6BCE2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <img src="assets/concept_heart_art.jpg?v=3" alt="Trái Tim Lành Lặn — Tác phẩm sứ Kintsugi bạc trên nền nhung xanh đêm" class="jewel-photo" />
+              <svg class="jewel-ecg" viewBox="0 0 220 28" fill="none" aria-hidden="true"><path d="M0 14 H56 L66 6 L76 22 L86 4 L96 24 L106 14 H140 L150 9 L160 19 L170 14 H220" stroke="#CAD8EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div style="display:flex;flex-direction:column;gap:12px;">
               <span class="pill" style="align-self:flex-start;">Cảm hứng nghệ thuật • “trái tim băng bó” — Dangrangto x DONAL (17/05/2026)</span>
@@ -1804,7 +1762,7 @@
             <span class="hobby-sticker">✨ Thiết kế trải nghiệm</span>
             <span class="hobby-sticker">📸 Kể chuyện thị giác</span>
           </div>
-          <img src="assets/ribbon_chrome.png?v=2" alt="" style="position:absolute;right:16px;bottom:10px;width:54px;opacity:0.9;pointer-events:none;animation:floatGentle 4.8s ease-in-out infinite;" aria-hidden="true" />
+          <img src="assets/ribbon_silk.png?v=3" alt="" style="position:absolute;right:16px;bottom:10px;width:66px;opacity:0.96;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(14,27,49,0.22));animation:floatGentle 4.8s ease-in-out infinite;" aria-hidden="true" />
         </div>
         <div class="navy-card tilt-card" style="padding:24px;">
           <div class="tilt-sheen"></div>
@@ -1883,7 +1841,7 @@
       </div>
 
       <div class="white-frame reveal" style="margin-top:26px;position:relative;overflow:visible;">
-        <img src="assets/ticket_concert.png" alt="" class="charm-ticket" aria-hidden="true" />
+        <img src="assets/ticket_letterpress.png?v=3" alt="" class="charm-ticket" aria-hidden="true" />
         <div style="margin-bottom:18px;">
           <div class="eyebrow"><span class="eyebrow-dot"></span>My Portfolio Goals</div>
           <h2 class="section-title">Mục tiêu của Digital Portfolio</h2>
@@ -1897,23 +1855,7 @@
             <button class="goal-tab-btn" data-gidx="4"><span class="goal-tab-num">05</span><span>Hành trang thực tập &amp; dự án</span></button>
           </div>
           <div class="goal-vinyl-wrap">
-            <svg class="goal-vinyl-svg" id="goalVinylSvg" viewBox="0 0 260 260" aria-label="Đĩa nhạc trang trí sticker">
-              <circle cx="130" cy="130" r="126" fill="#111827" stroke="#A6BCE2" stroke-width="2.5"/>
-              <circle cx="130" cy="130" r="112" fill="none" stroke="#2A4675" stroke-width="1.2"/>
-              <circle cx="130" cy="130" r="98" fill="none" stroke="#334155" stroke-width="1"/>
-              <circle cx="130" cy="130" r="84" fill="none" stroke="#2A4675" stroke-width="1.2"/>
-              <circle cx="130" cy="130" r="68" fill="none" stroke="#334155" stroke-width="1"/>
-              <circle cx="130" cy="130" r="56" fill="#3E5F94" stroke="#E7EEF9" stroke-width="3"/>
-              <path d="M98,108 C88,96 98,86 108,98 C118,86 128,96 118,108 Z" fill="#1C3358" stroke="#CAD8EE" stroke-width="1.2"/>
-              <path d="M142,102 Q150,94 158,102 Q166,94 174,102 Q158,116 142,102 Z" fill="#1C3358" stroke="#CAD8EE" stroke-width="1.2"/>
-              <rect x="86" y="138" width="28" height="18" rx="3" fill="#1C3358" stroke="#CAD8EE" stroke-width="1.2" transform="rotate(-14 100 147)"/>
-              <circle cx="95" cy="147" r="3" fill="#A6BCE2"/><circle cx="105" cy="147" r="3" fill="#A6BCE2"/>
-              <polygon points="160,136 164,146 174,147 166,154 169,164 160,158 151,164 154,154 146,147 156,146" fill="#1C3358" stroke="#E7EEF9" stroke-width="1.2"/>
-              <rect x="118" y="156" width="22" height="16" rx="3" fill="#1C3358" stroke="#A6BCE2" stroke-width="1.2"/>
-              <circle cx="129" cy="164" r="2" fill="#FFFFFF"/>
-              <path d="M130,84 L132,90 L138,92 L132,94 L130,100 L128,94 L122,92 L128,90 Z" fill="#E7EEF9"/>
-              <circle cx="130" cy="130" r="10" fill="#1C3358" stroke="#FFFFFF" stroke-width="2.5"/>
-            </svg>
+            <img src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than mục tiêu Portfolio" class="goal-vinyl-svg" id="goalVinylSvg" />
           </div>
           <div class="goal-detail-card" id="goalDetailBox">
             <span class="pill pill-navy" id="gdBadge" style="align-self:flex-start;">GOAL 01 / 05</span>
@@ -1930,12 +1872,12 @@
           <div class="eyebrow" style="display:flex;"><span class="eyebrow-dot"></span>Tổng hợp sản phẩm học phần</div>
           <div class="charm-cd-wrap">
             <h1 class="display-title" style="position:relative;z-index:1;"><span class="display-underline">PLAYLIST DỰ ÁN</span></h1>
-            <img src="assets/cd_holo.png" alt="" class="charm-cd" aria-hidden="true" />
+            <img src="assets/cd_optical.png?v=3" alt="" class="charm-cd" aria-hidden="true" />
           </div>
           <p class="section-sub" style="margin-top:10px;">06 bài tập từ Chương 1 đến Chương 6, mỗi bài gồm báo cáo gốc, ảnh minh chứng và phần trình bày trực quan riêng.</p>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <img src="assets/cassette_navy.png?v=2" alt="" class="charm-cassette" aria-hidden="true" />
+          <img src="assets/cassette_analog.png?v=3" alt="" class="charm-cassette" aria-hidden="true" />
           <div class="pearl-card" style="padding:14px 18px;display:flex;align-items:center;gap:14px;">
             <div>
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);">Tiến độ hoàn thành</div>
@@ -1947,7 +1889,7 @@
       </div>
 
       <div class="staff-card">
-        <img src="assets/headphones_glass.png?v=2" alt="" class="charm-headphones" aria-hidden="true" />
+        <img src="assets/headphones_studio.png?v=3" alt="" class="charm-headphones" aria-hidden="true" />
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;padding-right:104px;">
           <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--p-navy-800);">KHUÔNG NHẠC TƯƠNG TÁC • CHỌN NỐT ĐỂ XEM TRACK</span>
           <span style="font-size:12px;color:var(--text-muted);">6 nốt tương ứng 6 bài tập học phần</span>
@@ -2033,7 +1975,7 @@
         </svg></div>
         <div class="staff-preview" id="staffPreview">
           <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-            <img src="assets/note_crystal.png?v=2" alt="" class="charm-note" aria-hidden="true" />
+            <img src="assets/note_silver.png?v=3" alt="" class="charm-note" aria-hidden="true" />
             <div style="min-width:0;">
               <div style="font-family:var(--font-mono);font-size:10.5px;color:#CAD8EE;" id="spKicker">NOW SELECTED — TRACK 01 / 06 • BÀI TẬP 1 (MỤC 1.4)</div>
               <div style="font-size:14.5px;font-weight:800;color:#fff;" id="spTitle">Thao tác cơ bản với tệp tin và thư mục</div>
@@ -2164,6 +2106,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
+        <img src="assets/track_1_archive.png?v=3" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 1 (mục 1.4)</span>
           <span class="pill pill-navy">Chương 1: Máy tính và các thiết bị ngoại vi</span>
@@ -2412,6 +2355,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
+        <img src="assets/track_2_loupe.png?v=3" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 2 (mục 2.4)</span>
           <span class="pill pill-navy">Chương 2: Khai thác dữ liệu và thông tin</span>
@@ -2602,6 +2546,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
+        <img src="assets/track_3_fountain_pen.png?v=3" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 2 (mục 3.4)</span>
           <span class="pill pill-navy">Chương 3: Tổng quan về trí tuệ nhân tạo</span>
@@ -2749,6 +2694,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
+        <img src="assets/track_4_compass.png?v=3" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 3 (mục 4.4)</span>
           <span class="pill pill-navy">Chương 4: Giao tiếp và hợp tác trong môi trường số</span>
@@ -2900,8 +2846,8 @@
         </div>
       </div>
 
-      <div class="navy-card lesson-hero" style="position:relative;overflow:visible;">
-        <img src="assets/camera_y2k.png" alt="" class="charm-camera" aria-hidden="true" />
+      <div class="navy-card lesson-hero">
+        <img src="assets/track_5_camera.png?v=3" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 2 (mục 5.4)</span>
           <span class="pill pill-navy">Chương 5: Sáng tạo nội dung số</span>
@@ -3067,6 +3013,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
+        <img src="assets/track_6_wax_seal.png?v=3" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 4 (mục 6.4)</span>
           <span class="pill pill-navy">Chương 6: An toàn và liêm chính học thuật trong môi trường số</span>
@@ -3178,7 +3125,7 @@
     
     <section class="view" id="view-conclusion" aria-label="Trang Tổng kết">
       <div class="section-head" style="margin-top:8px;position:relative;">
-        <img src="assets/butterfly_crystal.png" alt="" style="position:absolute;top:-18px;right:12px;width:88px;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(20,37,66,0.24));animation:floatGentle 4.9s ease-in-out infinite;transform:rotate(-8deg);" aria-hidden="true" />
+        <img src="assets/butterfly_museum.png?v=3" alt="" style="position:absolute;top:-20px;right:68px;width:108px;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(20,37,66,0.24));animation:floatGentle 4.9s ease-in-out infinite;transform:rotate(-6deg);" aria-hidden="true" />
         <div>
           <div class="eyebrow" style="color:#1C3358;"><span class="eyebrow-dot" style="background:#1C3358;"></span>ALBUM LINER NOTES • REFLECTION</div>
           <h1 class="display-title"><span class="display-underline">Tổng Kết &amp; Ghi Chú Hậu Trường</span></h1>
@@ -3203,9 +3150,7 @@
             <div style="display:flex;justify-content:center;">
               <div class="navy-card tilt-card" style="width:min(320px,100%);text-align:center;padding:28px 22px;">
                 <div class="tilt-sheen"></div>
-                <div style="width:154px;height:154px;margin:0 auto 14px;border-radius:50%;background:repeating-radial-gradient(circle at center,#101522 0px,#101522 2.5px,#2A4675 4px,#142038 5.5px);border:3px solid #A6BCE2;display:grid;place-items:center;animation:spinVinyl 14s linear infinite;box-shadow:0 16px 34px rgba(0,0,0,0.45);">
-                  <div style="width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#7C9AD0,#2F4D80);border:2.5px solid #FFFFFF;display:grid;place-items:center;color:#fff;font-family:var(--font-mono);font-size:8px;font-weight:800;">VOL.01</div>
-                </div>
+                <img src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than phiên bản sưu tầm Trái Tim Lành Lặn" style="width:168px;height:168px;margin:0 auto 14px;display:block;object-fit:contain;animation:spinVinyl 14s linear infinite;filter:drop-shadow(0 18px 34px rgba(0,0,0,0.48));" />
                 <div style="font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:2.3rem;color:#FFFFFF;line-height:1.05;">trái tim lành lặn</div>
                 <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.2em;color:#CAD8EE;margin-top:6px;">COLLECTOR’S EDITION • 2026</div>
               </div>
@@ -3434,7 +3379,7 @@
         <input id="globalSearch" type="text" placeholder="TÌM TRONG ALBUM..." autocomplete="off" aria-label="Tìm kiếm trong album" />
       </div>
       <button class="search-clear" id="searchClear" aria-label="Xóa tìm kiếm">×</button>
-      <img src="assets/blossom_crystal.png" alt="" style="position:absolute;right:-66px;bottom:-22px;width:82px;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(14,27,49,0.24));animation:floatGentle 5.5s ease-in-out infinite;" aria-hidden="true" />
+      <img src="assets/blossom_botanical.png?v=3" alt="" style="position:absolute;right:-58px;bottom:-22px;width:76px;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(14,27,49,0.26));animation:floatGentle 5.5s ease-in-out infinite;" aria-hidden="true" />
     </div>
   </div>
 
