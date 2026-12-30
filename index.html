@@ -105,8 +105,7 @@
       transform: translateZ(0);
     }
     body.intro-locked { overflow: hidden; height: 100dvh; }
-    @keyframes cobaltFlow {
-      0% { background-position: 0% 45%; }
+    @keyframes cobaltFlow { 0%, 100% { opacity: 1; } }
       50% { background-position: 100% 55%; }
       100% { background-position: 0% 45%; }
     }
@@ -245,7 +244,7 @@
       z-index: 105;
       pointer-events: auto;
       cursor: pointer;
-      filter: drop-shadow(0 8px 18px rgba(6,19,59,0.38));
+      box-shadow: 0 8px 18px -6px rgba(6,19,59,0.38); border-radius: 50%;
       transition: transform 0.3s var(--ease-spring);
     }
     .corner-spin-stamp:hover { transform: scale(1.12); }
@@ -461,7 +460,7 @@
     .hero-vinyl-stickers {
       position: absolute; inset: 0; width: 100%; height: 100%;
       pointer-events: none; z-index: 2;
-      filter: drop-shadow(0 2px 5px rgba(6,19,59,0.55));
+      
     }
     .goal-vinyl-disc {
       position: relative;
@@ -481,22 +480,21 @@
     .goal-vinyl-stickers {
       position: absolute; inset: 0; width: 100%; height: 100%;
       pointer-events: none; z-index: 2;
-      filter: drop-shadow(0 2px 4px rgba(6,19,59,0.45));
+      
     }
 
     @keyframes rungRinh {
       0%, 100% { transform: rotate(-1.6deg) translateY(0); }
       50% { transform: rotate(1.6deg) translateY(-3px); }
     }
-    @keyframes masteringGlow {
-      0%, 100% { box-shadow: 0 24px 56px -22px rgba(6,19,59,0.6), 0 0 0 1px rgba(125,211,252,0.38); }
+    @keyframes masteringGlow { 0%, 100% { opacity: 1; } }
       50% { box-shadow: 0 28px 64px -18px rgba(29,78,216,0.58), 0 0 0 1.5px rgba(186,230,253,0.75); }
     }
     .hobby-sticker { animation: rungRinh 4.8s ease-in-out infinite; will-change: transform; }
     .hobby-sticker:nth-child(2) { animation-delay: 0.7s; animation-duration: 5.2s; }
     .hobby-sticker:nth-child(3) { animation-delay: 1.4s; animation-duration: 4.5s; }
     .hobby-sticker:nth-child(4) { animation-delay: 2.1s; animation-duration: 5.5s; }
-    .mastering-card, .studio-mastering-card { animation: masteringGlow 4.2s ease-in-out infinite; }
+    .mastering-card, .studio-mastering-card { box-shadow: 0 24px 56px -22px rgba(6,19,59,0.58), 0 0 0 1px rgba(125,211,252,0.45); }
     .evo-star { display: inline-block; animation: rungRinh 2.8s ease-in-out infinite; }
     .chapter-chip.active .evo-disc { animation: spinVinyl 12s linear infinite; }
 
@@ -513,8 +511,6 @@
       padding: 0 20px;
       border-radius: var(--r-pill);
       background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255,255,255,0.75);
       box-shadow: 0 18px 38px -18px rgba(6, 19, 59, 0.42);
       display: flex;
@@ -644,9 +640,9 @@
     @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes floatGentle { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
     @keyframes twinkleSoft { 0%,100% { transform: scale(1) rotate(0deg); opacity: 0.78; } 50% { transform: scale(1.22) rotate(12deg); opacity: 1; } }
-    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-    @keyframes eq { from { height: 3px; } to { height: 13px; } }
-    @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(56, 189, 248,0.8); } 70% { box-shadow: 0 0 0 8px rgba(56, 189, 248,0); } 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248,0); } }
+    @keyframes shimmer { 0%, 100% { opacity: 1; } } 100% { background-position: 200% 0; } }
+    @keyframes eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+    @keyframes pulseRing { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.88); } }
 
     .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out); }
     .reveal.in { opacity: 1; transform: translateY(0); }
@@ -832,7 +828,7 @@
       position: absolute; right: -10px; top: 50%; width: 256px; height: 256px; margin-top: -128px;
       border-radius: 50%; z-index: 1; cursor: pointer;
       transition: transform 0.55s var(--ease-spring);
-      filter: drop-shadow(0 20px 36px rgba(6, 19, 59,0.45));
+      box-shadow: 0 18px 34px -10px rgba(6,19,59,0.42);
     }
     .sleeve-stage:hover .sleeve-vinyl { transform: translateX(22px); }
     .sleeve-vinyl-spin { width: 100%; height: 100%; animation: spinVinyl 15s linear infinite; }
@@ -984,7 +980,7 @@
     .goal-tab-num { width: 26px; height: 26px; border-radius: 8px; background: rgba(11, 34, 101,0.14); color: #1D4ED8; display: grid; place-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 800; flex-shrink: 0; }
     .goal-tab-btn.active .goal-tab-num { background: rgba(56, 189, 248,0.28); color: #BAE6FD; }
     .goal-vinyl-wrap { display: grid; place-items: center; padding: 6px; }
-    .goal-vinyl-svg { width: 248px; height: 248px; animation: spinVinyl 16s linear infinite; filter: drop-shadow(0 18px 34px rgba(6, 19, 59,0.42)); cursor: pointer; }
+    .goal-vinyl-svg { width: 248px; height: 248px; animation: spinVinyl 16s linear infinite; box-shadow: 0 16px 30px -10px rgba(6,19,59,0.38); border-radius: 50%; cursor: pointer; }
     .goal-vinyl-svg:hover { animation-duration: 6s; }
     .goal-detail-card { padding: 22px 24px; border-radius: 20px; background: linear-gradient(145deg, #08194D, #143A8F); color: #F0F7FF; border: 1px solid #7DD3FC; min-height: 220px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
 
@@ -1286,7 +1282,7 @@
     .floating-player {
       position: fixed; bottom: 18px; left: 18px; z-index: 900; transform: translateZ(0);
       display: flex; align-items: center; gap: 10px; padding: 7px 12px 7px 8px;
-      border-radius: var(--r-pill); background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-radius: var(--r-pill); background: rgba(255,255,255,0.96);
       border: 1.5px solid #BAE6FD; box-shadow: 0 18px 36px -12px rgba(6, 19, 59,0.46);
     }
     .mini-vinyl-btn { position: relative; width: 40px; height: 40px; border-radius: 50%; background: repeating-radial-gradient(circle at center, #101522 0px, #101522 2px, #1E40AF 3px, #142038 4px); display: grid; place-items: center; border: 1.5px solid #7DD3FC; animation: spinVinyl 4.8s linear infinite; animation-play-state: paused; flex-shrink: 0; }
@@ -1297,9 +1293,9 @@
     .fp-sub { font-family: var(--font-mono); font-size: 10px; color: #1D4ED8; white-space: nowrap; }
     .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
     .eq-bars span { width: 3px; height: 4px; border-radius: 2px; background: linear-gradient(180deg, #38BDF8, #1D4ED8); }
-    .eq-bars.playing span:nth-child(1) { animation: eq 0.62s infinite alternate; }
-    .eq-bars.playing span:nth-child(2) { animation: eq 0.44s 0.14s infinite alternate; }
-    .eq-bars.playing span:nth-child(3) { animation: eq 0.72s 0.08s infinite alternate; }
+    .eq-bars.playing span:nth-child(1) { transform-origin: bottom center; animation: eq 0.62s infinite alternate; }
+    .eq-bars.playing span:nth-child(2) { transform-origin: bottom center; animation: eq 0.44s 0.14s infinite alternate; }
+    .eq-bars.playing span:nth-child(3) { transform-origin: bottom center; animation: eq 0.72s 0.08s infinite alternate; }
     .fp-play { width: 32px; height: 32px; border-radius: 50%; background: #1D4ED8; color: #fff; display: grid; place-items: center; flex-shrink: 0; transition: transform 0.22s var(--ease-spring); }
     .fp-play:hover { background: #0B2265; transform: scale(1.1); }
     .fp-mute { width: 28px; height: 28px; border-radius: 50%; background: #E0F2FE; color: #0B2265; display: grid; place-items: center; flex-shrink: 0; }
@@ -1318,7 +1314,7 @@
     .sr-title { font-size: 12.6px; font-weight: 700; }
 
     /* Lightbox, Footer & Toast */
-    .lightbox { position: fixed; inset: 0; z-index: 1100; background: rgba(6, 19, 59,0.9); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .lightbox { position: fixed; inset: 0; z-index: 1100; background: rgba(6, 19, 59,0.9); display: none; align-items: center; justify-content: center; padding: 20px; }
     .lightbox.open { display: flex; }
     .lb-inner { max-width: min(1080px, 96vw); max-height: 92dvh; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .lb-img { max-width: 100%; max-height: 78dvh; border-radius: 14px; background: #fff; box-shadow: 0 28px 60px rgba(0,0,0,0.55); }
@@ -1377,6 +1373,24 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       #ambient-canvas, .winter-mist-layer { display: none; }
     }
+
+    /* =========================================================
+       GPU PERFORMANCE SAVER — pause hidden views & compositor hints
+       ========================================================= */
+    section.view:not(.active) *,
+    section.view:not(.active) *::before,
+    section.view:not(.active) *::after {
+      animation-play-state: paused !important;
+    }
+    .brand-wave-disc i {
+      height: 12px;
+      transform-origin: bottom center;
+      will-change: transform;
+    }
+    .mini-player, .floating-search, .topbar {
+      contain: layout style;
+    }
+    body.page-hidden * { animation-play-state: paused !important; }
   </style>
 </head>
 
@@ -1423,7 +1437,7 @@
     <div class="intro-center-plaque">
       <div class="intro-orbit-ring outer" aria-hidden="true"></div>
       <div class="intro-orbit-ring" aria-hidden="true"></div>
-      <img src="assets/vinyl_audiophile.png?v=3" alt="" class="intro-vinyl-disc" aria-hidden="true" />
+      <img decoding="async" src="assets/vinyl_audiophile.png?v=3" alt="" class="intro-vinyl-disc" aria-hidden="true" />
       <div class="intro-label-core">
         <span class="intro-kicker">SIDE A • VOL.01</span>
         <div class="intro-title">trái tim<br/>lành lặn</div>
@@ -1476,7 +1490,7 @@
 
     <div class="topbar-right">
       <button class="snow-toggle-btn" id="snowToggleBtn" title="Chuyển chế độ tuyết rơi (Tuyết nhẹ / Bão tuyết / Tắt)"><span id="snowIcon">❄</span><span class="lbl" id="snowLbl">Tuyết chill</span></button>
-      <img src="avt.jpg" alt="Võ Thị Phương Lam" class="profile-chip-avt" data-route="about" />
+      <img decoding="async" src="avt.jpg" alt="Võ Thị Phương Lam" class="profile-chip-avt" data-route="about" />
     </div>
   </header>
 
@@ -1508,7 +1522,7 @@
               <span class="banner-star" style="bottom:18px;left:42px;font-size:14px;--d:2.4s;--dl:1.1s;">✧</span>
               <span class="banner-star" style="bottom:20px;right:26px;font-size:16px;--d:3.8s;--dl:0.3s;">✦</span>
               <span class="banner-star" style="top:72%;left:14px;font-size:11px;--d:3.1s;--dl:1.5s;">★</span>
-              <h1 class="banner-script" style="font-family:var(--font-serif);font-style:normal;font-weight:700;font-size:clamp(1.55rem,3vw,2.45rem);position:relative;display:inline-block;margin:2px 0;padding-right:6px;">Võ Thị Phương Lam<img src="assets/sparkle_crystal.png?v=4" alt="" style="position:absolute;top:-16px;right:-32px;width:30px;pointer-events:none;filter:drop-shadow(0 4px 12px rgba(180,212,255,0.5));animation:twinkleSoft 3.6s ease-in-out infinite;" aria-hidden="true" /></h1>
+              <h1 class="banner-script" style="font-family:var(--font-serif);font-style:normal;font-weight:700;font-size:clamp(1.55rem,3vw,2.45rem);position:relative;display:inline-block;margin:2px 0;padding-right:6px;">Võ Thị Phương Lam<img decoding="async" loading="lazy" src="assets/sparkle_crystal.png?v=4" alt="" style="position:absolute;top:-16px;right:-32px;width:30px;pointer-events:none;animation:twinkleSoft 3.6s ease-in-out infinite;" aria-hidden="true" /></h1>
               <svg class="banner-swash" viewBox="0 0 260 14" fill="none" aria-hidden="true">
                 <path d="M8 10 C80 2, 180 2, 252 10" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round"/>
                 <path d="M52 12 C108 6, 152 6, 208 12" stroke="#E0F2FE" stroke-width="1.2" stroke-linecap="round"/>
@@ -1540,11 +1554,11 @@
           </div>
 
           <div class="sleeve-stage">
-            <img src="assets/heart_crystal.png?v=4" alt="" style="position:absolute;top:-30px;left:-28px;width:72px;z-index:7;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(6, 19, 59,0.32));animation:floatGentle 4.6s ease-in-out infinite;" aria-hidden="true" />
-            <img src="assets/snowflake_crystal.png?v=4" alt="" style="position:absolute;bottom:-22px;left:-32px;width:62px;z-index:7;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(6, 19, 59,0.3));animation:spinSlow 26s linear infinite;" aria-hidden="true" />
+            <img decoding="async" loading="lazy" src="assets/heart_crystal.png?v=4" alt="" style="position:absolute;top:-30px;left:-28px;width:72px;z-index:7;pointer-events:none;animation:floatGentle 4.6s ease-in-out infinite;" aria-hidden="true" />
+            <img decoding="async" loading="lazy" src="assets/snowflake_crystal.png?v=4" alt="" style="position:absolute;bottom:-22px;left:-32px;width:62px;z-index:7;pointer-events:none;animation:spinSlow 26s linear infinite;" aria-hidden="true" />
             <div class="sleeve-vinyl" id="heroVinyl" role="button" tabindex="0" aria-label="Phát hoặc tạm dừng Wrong Times">
               <div class="sleeve-vinyl-spin">
-                <img src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than 12-inch Trái Tim Lành Lặn" style="width:100%;height:100%;object-fit:contain;display:block;" />
+                <img decoding="async" src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than 12-inch Trái Tim Lành Lặn" style="width:100%;height:100%;object-fit:contain;display:block;" />
                 <svg class="hero-vinyl-stickers" viewBox="0 0 260 260" fill="none" aria-hidden="true">
                   <!-- Electric guitar sticker (cobalt/sky blue) -->
                   <g transform="translate(184 86) rotate(28) scale(0.9)">
@@ -1583,7 +1597,7 @@
                 <div class="flip-face flip-front">
                   <span class="washi-tape washi-tl" aria-hidden="true"></span>
                   <span class="washi-tape washi-br" aria-hidden="true"></span>
-                  <img src="avt.jpg" alt="Chân dung Võ Thị Phương Lam" class="polaroid-photo" />
+                  <img decoding="async" src="avt.jpg" alt="Chân dung Võ Thị Phương Lam" class="polaroid-photo" />
                   <div class="polaroid-meta">
                     <div>
                       <div style="font-size:12.8px;font-weight:800;color:#0B2265;line-height:1.2;">Võ Thị Phương Lam</div>
@@ -1598,7 +1612,7 @@
                     <span>VIP 2026</span>
                   </div>
                   <div style="display:flex;flex-direction:column;gap:12px;margin:auto 0;">
-                    <div style="font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:2.3rem;color:#FFFFFF;line-height:1;filter:drop-shadow(0 0 12px rgba(56, 189, 248,0.8));">Phương Lam</div>
+                    <div style="font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:2.3rem;color:#FFFFFF;line-height:1;">Phương Lam</div>
                     <p style="font-family:var(--font-serif);font-style:italic;font-size:14px;color:#E0F2FE;line-height:1.55;">“Cảm ơn thầy/cô và các bạn đã ghé thăm chiếc album số nhỏ bé này của Phương Lam!”</p>
                     <p style="font-size:12.5px;color:#BFDBFE;line-height:1.55;">Mỗi Track là một dấu ấn trưởng thành thực thụ trên hành trình làm chủ công nghệ số &amp; AI có trách nhiệm.</p>
                   </div>
@@ -1632,7 +1646,7 @@
         <div class="concept-slide active" data-cslide="0">
           <div class="grid-2" style="align-items:center;gap:30px;">
             <div class="jewel-box">
-              <img src="assets/concept_heart_art.jpg?v=3" alt="Trái Tim Lành Lặn — Tác phẩm sứ Kintsugi bạc trên nền nhung xanh đêm" class="jewel-photo" />
+              <img decoding="async" loading="lazy" src="assets/concept_heart_art.jpg?v=3" alt="Trái Tim Lành Lặn — Tác phẩm sứ Kintsugi bạc trên nền nhung xanh đêm" class="jewel-photo" />
               <svg class="jewel-ecg" viewBox="0 0 220 28" fill="none" aria-hidden="true"><path d="M0 14 H56 L66 6 L76 22 L86 4 L96 24 L106 14 H140 L150 9 L160 19 L170 14 H220" stroke="#BAE6FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div style="display:flex;flex-direction:column;gap:12px;">
@@ -1684,7 +1698,7 @@
             <span class="hobby-sticker">✨ Thiết kế trải nghiệm</span>
             <span class="hobby-sticker">📸 Kể chuyện thị giác</span>
           </div>
-          <img src="assets/ribbon_silk.png?v=3" alt="" style="position:absolute;right:16px;bottom:10px;width:66px;opacity:0.96;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(6, 19, 59,0.22));animation:floatGentle 4.8s ease-in-out infinite;" aria-hidden="true" />
+          <img decoding="async" loading="lazy" src="assets/ribbon_silk.png?v=3" alt="" style="position:absolute;right:16px;bottom:10px;width:66px;opacity:0.96;pointer-events:none;animation:floatGentle 4.8s ease-in-out infinite;" aria-hidden="true" />
         </div>
         <div class="navy-card tilt-card" style="padding:24px;">
           <div class="tilt-sheen"></div>
@@ -1793,7 +1807,7 @@
       </div>
 
       <div class="white-frame reveal" style="margin-top:26px;position:relative;overflow:visible;">
-        <img src="assets/ticket_crystal.png?v=4" alt="" class="charm-ticket" aria-hidden="true" />
+        <img decoding="async" loading="lazy" src="assets/ticket_crystal.png?v=4" alt="" class="charm-ticket" aria-hidden="true" />
         <div style="margin-bottom:18px;">
           <div class="eyebrow"><span class="eyebrow-dot"></span>My Portfolio Goals</div>
           <h2 class="section-title">Mục tiêu của Digital Portfolio</h2>
@@ -1808,7 +1822,7 @@
           </div>
           <div class="goal-vinyl-wrap">
             <div class="goal-vinyl-disc" id="goalVinylDisc">
-              <img src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than mục tiêu Portfolio" class="goal-vinyl-svg" id="goalVinylSvg" />
+              <img decoding="async" loading="lazy" src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than mục tiêu Portfolio" class="goal-vinyl-svg" id="goalVinylSvg" />
               <svg class="goal-vinyl-stickers" viewBox="0 0 248 248" fill="none" aria-hidden="true">
                 <!-- Cobalt bow ribbon sticker -->
                 <g transform="translate(88 64) rotate(-18)">
@@ -1851,12 +1865,12 @@
           <div class="eyebrow" style="display:flex;"><span class="eyebrow-dot"></span>Tổng hợp sản phẩm học phần</div>
           <div class="charm-cd-wrap">
             <h1 class="display-title" style="position:relative;z-index:1;"><span class="display-underline">PLAYLIST DỰ ÁN</span></h1>
-            <img src="assets/cd_crystal.png?v=4" alt="" class="charm-cd" aria-hidden="true" />
+            <img decoding="async" loading="lazy" src="assets/cd_crystal.png?v=4" alt="" class="charm-cd" aria-hidden="true" />
           </div>
           <p class="section-sub" style="margin-top:10px;">06 bài tập từ Chương 1 đến Chương 6, mỗi bài gồm báo cáo gốc, ảnh minh chứng và phần trình bày trực quan riêng.</p>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <img src="assets/cassette_crystal.png?v=4" alt="" class="charm-cassette" aria-hidden="true" />
+          <img decoding="async" loading="lazy" src="assets/cassette_crystal.png?v=4" alt="" class="charm-cassette" aria-hidden="true" />
           <div class="pearl-card" style="padding:14px 18px;display:flex;align-items:center;gap:14px;">
             <div>
               <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);">Tiến độ hoàn thành</div>
@@ -1868,7 +1882,7 @@
       </div>
 
       <div class="staff-card">
-        <img src="assets/headphones_crystal.png?v=4" alt="" class="charm-headphones" aria-hidden="true" />
+        <img decoding="async" loading="lazy" src="assets/headphones_crystal.png?v=4" alt="" class="charm-headphones" aria-hidden="true" />
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;padding-right:104px;">
           <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--p-navy-800);">KHUÔNG NHẠC TƯƠNG TÁC • CHỌN NỐT ĐỂ XEM TRACK</span>
           <span style="font-size:12px;color:var(--text-muted);">6 nốt tương ứng 6 bài tập học phần</span>
@@ -1954,7 +1968,7 @@
         </svg></div>
         <div class="staff-preview" id="staffPreview">
           <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-            <img src="assets/note_crystal.png?v=4" alt="" class="charm-note" aria-hidden="true" />
+            <img decoding="async" loading="lazy" src="assets/note_crystal.png?v=4" alt="" class="charm-note" aria-hidden="true" />
             <div style="min-width:0;">
               <div style="font-family:var(--font-mono);font-size:10.5px;color:#BAE6FD;" id="spKicker">NOW SELECTED — TRACK 01 / 06 • BÀI TẬP 1 (MỤC 1.4)</div>
               <div style="font-size:14.5px;font-weight:800;color:#fff;" id="spTitle">Thao tác cơ bản với tệp tin và thư mục</div>
@@ -1974,7 +1988,7 @@
       <div class="playlist-stack" id="projectsList">
         <button class="track-card" data-route="bai-1" data-pcat="foundation">
           <div class="track-thumb">
-            <img src="ảnh báo cáo/Hình 3.jpg" alt="Xem trước Bài 1" />
+            <img decoding="async" loading="lazy" src="ảnh báo cáo/Hình 3.jpg" alt="Xem trước Bài 1" />
             <span class="track-thumb-badge">01</span>
           </div>
           <div class="track-body">
@@ -1988,7 +2002,7 @@
 
         <button class="track-card" data-route="bai-2" data-pcat="research">
           <div class="track-thumb">
-            <img src="ảnh báo cáo/Hình 16.jpg" alt="Xem trước Bài 2" />
+            <img decoding="async" loading="lazy" src="ảnh báo cáo/Hình 16.jpg" alt="Xem trước Bài 2" />
             <span class="track-thumb-badge">02</span>
           </div>
           <div class="track-body">
@@ -2002,7 +2016,7 @@
 
         <button class="track-card" data-route="bai-3" data-pcat="research">
           <div class="track-thumb">
-            <img src="ảnh báo cáo/Hình 21.jpg" alt="Xem trước Bài 3" />
+            <img decoding="async" loading="lazy" src="ảnh báo cáo/Hình 21.jpg" alt="Xem trước Bài 3" />
             <span class="track-thumb-badge">03</span>
           </div>
           <div class="track-body">
@@ -2016,7 +2030,7 @@
 
         <button class="track-card" data-route="bai-4" data-pcat="foundation">
           <div class="track-thumb">
-            <img src="ảnh báo cáo/Hình 36.jpg" alt="Xem trước Bài 4" />
+            <img decoding="async" loading="lazy" src="ảnh báo cáo/Hình 36.jpg" alt="Xem trước Bài 4" />
             <span class="track-thumb-badge">04</span>
           </div>
           <div class="track-body">
@@ -2030,7 +2044,7 @@
 
         <button class="track-card" data-route="bai-5" data-pcat="creative">
           <div class="track-thumb">
-            <img src="ảnh báo cáo/Hình 39.jpg" alt="Xem trước Bài 5" />
+            <img decoding="async" loading="lazy" src="ảnh báo cáo/Hình 39.jpg" alt="Xem trước Bài 5" />
             <span class="track-thumb-badge">05</span>
           </div>
           <div class="track-body">
@@ -2044,7 +2058,7 @@
 
         <button class="track-card" data-route="bai-6" data-pcat="creative">
           <div class="track-thumb">
-            <img src="ảnh báo cáo/Hình 44.jpg" alt="Xem trước Bài 6" />
+            <img decoding="async" loading="lazy" src="ảnh báo cáo/Hình 44.jpg" alt="Xem trước Bài 6" />
             <span class="track-thumb-badge">06</span>
           </div>
           <div class="track-body">
@@ -2085,7 +2099,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
-        <img src="assets/track_1_archive.png?v=4" alt="" class="charm-track" aria-hidden="true" />
+        <img decoding="async" loading="lazy" src="assets/track_1_archive.png?v=4" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 1 (mục 1.4)</span>
           <span class="pill pill-navy">Chương 1: Máy tính và các thiết bị ngoại vi</span>
@@ -2103,7 +2117,7 @@
           </div>
         </div>
         <div class="pdf-frame-wrap">
-          <iframe src="https://drive.google.com/file/d/1gY9Wp_NW3EPHvtqH-OFI2oyZtJb_5zqt/preview" title="Báo cáo gốc Tuần 1 - Thao tác cơ bản với tệp tin và thư mục" loading="lazy" allow="autoplay"></iframe>
+          <iframe data-src="https://drive.google.com/file/d/1gY9Wp_NW3EPHvtqH-OFI2oyZtJb_5zqt/preview" title="Báo cáo gốc Tuần 1 - Thao tác cơ bản với tệp tin và thư mục" loading="lazy" allow="autoplay"></iframe>
         </div>
       </div>
 
@@ -2189,7 +2203,7 @@
               <div class="step-head"><span class="step-num">01</span><div><h3 style="font-size:15px;">Mở File Explorer</h3><span class="pill" style="font-size:10.5px;">Phím tắt: Win + E</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Nhấn tổ hợp phím <span class="kbd">Windows + E</span> hoặc nhấp trực tiếp vào biểu tượng thư mục màu vàng trên thanh tác vụ Taskbar để mở cửa sổ quản lý tệp.</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 1.jpg" data-cap="Hình 1 — Biểu tượng File Explorer trên thanh tác vụ Windows (Bước 1)"><img src="ảnh báo cáo/Hình 1.jpg" alt="Hình 1" loading="lazy"/><figcaption><span>Hình 1</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 1.jpg" data-cap="Hình 1 — Biểu tượng File Explorer trên thanh tác vụ Windows (Bước 1)"><img decoding="async" src="ảnh báo cáo/Hình 1.jpg" alt="Hình 1" loading="lazy"/><figcaption><span>Hình 1</span></figcaption></figure>
               </div>
             </article>
 
@@ -2197,7 +2211,7 @@
               <div class="step-head"><span class="step-num">02</span><div><h3 style="font-size:15px;">Truy cập ổ đĩa không phải ổ hệ thống</h3><span class="pill" style="font-size:10.5px;">This PC → New Volume (D:)</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Ở cột bên trái, chọn <strong>This PC</strong> rồi nhấp đúp vào ổ <strong>New Volume (D:)</strong> thay vì ổ C: để tách biệt tài liệu học tập với tệp hệ điều hành (nếu máy chỉ có ổ C:, sẽ lưu vào thư mục Documents).</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 2.jpg" data-cap="Hình 2 — Điều hướng This PC và mở ổ dữ liệu New Volume (D:) (Bước 2)"><img src="ảnh báo cáo/Hình 2.jpg" alt="Hình 2" loading="lazy"/><figcaption><span>Hình 2</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 2.jpg" data-cap="Hình 2 — Điều hướng This PC và mở ổ dữ liệu New Volume (D:) (Bước 2)"><img decoding="async" src="ảnh báo cáo/Hình 2.jpg" alt="Hình 2" loading="lazy"/><figcaption><span>Hình 2</span></figcaption></figure>
               </div>
             </article>
 
@@ -2205,7 +2219,7 @@
               <div class="step-head"><span class="step-num">03</span><div><h3 style="font-size:15px;">Tạo thư mục gốc mới</h3><span class="pill" style="font-size:10.5px;">New → Folder</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Nhấp chuột phải vào khoảng trống trong ổ D: → chọn <strong>New</strong> → <strong>Folder</strong>, đặt tên đúng quy tắc không dấu là <code>ThucHanh_VoThiPhuongLam</code> rồi nhấn <span class="kbd">Enter</span>.</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 3.jpg" data-cap="Hình 3 — Tạo thư mục ThucHanh_VoThiPhuongLam trong ổ D: (Bước 3)"><img src="ảnh báo cáo/Hình 3.jpg" alt="Hình 3" loading="lazy"/><figcaption><span>Hình 3</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 3.jpg" data-cap="Hình 3 — Tạo thư mục ThucHanh_VoThiPhuongLam trong ổ D: (Bước 3)"><img decoding="async" src="ảnh báo cáo/Hình 3.jpg" alt="Hình 3" loading="lazy"/><figcaption><span>Hình 3</span></figcaption></figure>
               </div>
             </article>
 
@@ -2213,7 +2227,7 @@
               <div class="step-head"><span class="step-num">04</span><div><h3 style="font-size:15px;">Mở thư mục vừa tạo</h3><span class="pill" style="font-size:10.5px;">Double-click</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Nhấp đúp vào thư mục <code>ThucHanh_VoThiPhuongLam</code>. Thanh địa chỉ hiển thị rõ đường dẫn <code>This PC &gt; New Volume (D:) &gt; ThucHanh_VoThiPhuongLam</code> (đang trống, sẵn sàng tổ chức tệp).</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 4.jpg" data-cap="Hình 4 — Bên trong thư mục ThucHanh_VoThiPhuongLam vừa tạo (Bước 4)"><img src="ảnh báo cáo/Hình 4.jpg" alt="Hình 4" loading="lazy"/><figcaption><span>Hình 4</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 4.jpg" data-cap="Hình 4 — Bên trong thư mục ThucHanh_VoThiPhuongLam vừa tạo (Bước 4)"><img decoding="async" src="ảnh báo cáo/Hình 4.jpg" alt="Hình 4" loading="lazy"/><figcaption><span>Hình 4</span></figcaption></figure>
               </div>
             </article>
 
@@ -2221,7 +2235,7 @@
               <div class="step-head"><span class="step-num">05</span><div><h3 style="font-size:15px;">Tạo tệp tin văn bản GhiChu.txt</h3><span class="pill" style="font-size:10.5px;">New → Text Document</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Nhấp chuột phải vào khoảng trống trong thư mục → chọn <strong>New</strong> → <strong>Text Document</strong>, đặt tên <code>GhiChu.txt</code> và nhấn <span class="kbd">Enter</span> để tạo tệp văn bản đầu tiên.</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 5.jpg" data-cap="Hình 5 — Tạo tệp văn bản GhiChu.txt (Bước 5)"><img src="ảnh báo cáo/Hình 5.jpg" alt="Hình 5" loading="lazy"/><figcaption><span>Hình 5</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 5.jpg" data-cap="Hình 5 — Tạo tệp văn bản GhiChu.txt (Bước 5)"><img decoding="async" src="ảnh báo cáo/Hình 5.jpg" alt="Hình 5" loading="lazy"/><figcaption><span>Hình 5</span></figcaption></figure>
               </div>
             </article>
 
@@ -2229,7 +2243,7 @@
               <div class="step-head"><span class="step-num">06</span><div><h3 style="font-size:15px;">Đổi tên tệp tin</h3><span class="pill" style="font-size:10.5px;">Rename (hoặc F2)</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Nhấp chuột phải vào <code>GhiChu.txt</code> → chọn <strong>Rename</strong> và đổi thành <code>GhiChuQuanTrong.txt</code>. Tên mới giúp nhận diện ngay mức độ ưu tiên của tệp khi tìm kiếm.</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 6.jpg" data-cap="Hình 6 — Đổi tên GhiChu.txt thành GhiChuQuanTrong.txt (Bước 6)"><img src="ảnh báo cáo/Hình 6.jpg" alt="Hình 6" loading="lazy"/><figcaption><span>Hình 6</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 6.jpg" data-cap="Hình 6 — Đổi tên GhiChu.txt thành GhiChuQuanTrong.txt (Bước 6)"><img decoding="async" src="ảnh báo cáo/Hình 6.jpg" alt="Hình 6" loading="lazy"/><figcaption><span>Hình 6</span></figcaption></figure>
               </div>
             </article>
 
@@ -2237,7 +2251,7 @@
               <div class="step-head"><span class="step-num">07</span><div><h3 style="font-size:15px;">Tạo thư mục con TaiLieu</h3><span class="pill" style="font-size:10.5px;">Cấu trúc 2 cấp</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Ngay trong <code>ThucHanh_VoThiPhuongLam</code>, tiếp tục nhấn chuột phải → <strong>New</strong> → <strong>Folder</strong> và đặt tên <code>TaiLieu</code> để phân nhóm tệp gọn gàng.</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 7.jpg" data-cap="Hình 7 — Tạo thư mục con TaiLieu (Bước 7)"><img src="ảnh báo cáo/Hình 7.jpg" alt="Hình 7" loading="lazy"/><figcaption><span>Hình 7</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 7.jpg" data-cap="Hình 7 — Tạo thư mục con TaiLieu (Bước 7)"><img decoding="async" src="ảnh báo cáo/Hình 7.jpg" alt="Hình 7" loading="lazy"/><figcaption><span>Hình 7</span></figcaption></figure>
               </div>
             </article>
 
@@ -2245,8 +2259,8 @@
               <div class="step-head"><span class="step-num">08</span><div><h3 style="font-size:15px;">Sao chép tệp tin (Copy &amp; Paste)</h3><span class="pill" style="font-size:10.5px;">Ctrl + C → Ctrl + V</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Nhấp chuột phải vào <code>GhiChuQuanTrong.txt</code> chọn <strong>Copy</strong> (hoặc <span class="kbd">Ctrl + C</span>), sau đó mở thư mục con <code>TaiLieu</code> và chọn <strong>Paste</strong> (hoặc <span class="kbd">Ctrl + V</span>). Kết quả: cả thư mục gốc lẫn <code>TaiLieu</code> đều giữ một bản độc lập.</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 8.jpg" data-cap="Hình 8 — Chọn Copy tệp GhiChuQuanTrong.txt (Bước 8a)"><img src="ảnh báo cáo/Hình 8.jpg" alt="Hình 8" loading="lazy"/><figcaption><span>Hình 8 — Copy tệp</span></figcaption></figure>
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 9.jpg" data-cap="Hình 9 — Dán bản sao GhiChuQuanTrong.txt vào thư mục TaiLieu (Bước 8b)"><img src="ảnh báo cáo/Hình 9.jpg" alt="Hình 9" loading="lazy"/><figcaption><span>Hình 9 — Paste vào TaiLieu</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 8.jpg" data-cap="Hình 8 — Chọn Copy tệp GhiChuQuanTrong.txt (Bước 8a)"><img decoding="async" src="ảnh báo cáo/Hình 8.jpg" alt="Hình 8" loading="lazy"/><figcaption><span>Hình 8 — Copy tệp</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 9.jpg" data-cap="Hình 9 — Dán bản sao GhiChuQuanTrong.txt vào thư mục TaiLieu (Bước 8b)"><img decoding="async" src="ảnh báo cáo/Hình 9.jpg" alt="Hình 9" loading="lazy"/><figcaption><span>Hình 9 — Paste vào TaiLieu</span></figcaption></figure>
               </div>
             </article>
 
@@ -2254,9 +2268,9 @@
               <div class="step-head"><span class="step-num">09</span><div><h3 style="font-size:15px;">Di chuyển tệp tin (Cut &amp; Paste)</h3><span class="pill" style="font-size:10.5px;">Ctrl + X → Ctrl + V</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Quay lại thư mục gốc tạo tệp mới <code>DiChuyen.txt</code>, sau đó nhấn chuột phải chọn <strong>Cut</strong> (<span class="kbd">Ctrl + X</span>) rồi mở <code>TaiLieu</code> và chọn <strong>Paste</strong> (<span class="kbd">Ctrl + V</span>). Khác với Copy, tệp gốc biến mất khỏi vị trí cũ và chỉ nằm tại vị trí mới.</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 10.jpg" data-cap="Hình 10 — Tạo tệp mới DiChuyen.txt tại thư mục gốc (Bước 9a)"><img src="ảnh báo cáo/Hình 10.jpg" alt="Hình 10" loading="lazy"/><figcaption><span>Hình 10 — Tạo DiChuyen.txt</span></figcaption></figure>
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 11.jpg" data-cap="Hình 11 — Thực hiện lệnh Cut tệp DiChuyen.txt (Bước 9b)"><img src="ảnh báo cáo/Hình 11.jpg" alt="Hình 11" loading="lazy"/><figcaption><span>Hình 11 — Cut tệp</span></figcaption></figure>
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 12.jpg" data-cap="Hình 12 — Dán tệp DiChuyen.txt sang thư mục TaiLieu (Bước 9c)"><img src="ảnh báo cáo/Hình 12.jpg" alt="Hình 12" loading="lazy"/><figcaption><span>Hình 12 — Paste chuyển vị trí</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 10.jpg" data-cap="Hình 10 — Tạo tệp mới DiChuyen.txt tại thư mục gốc (Bước 9a)"><img decoding="async" src="ảnh báo cáo/Hình 10.jpg" alt="Hình 10" loading="lazy"/><figcaption><span>Hình 10 — Tạo DiChuyen.txt</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 11.jpg" data-cap="Hình 11 — Thực hiện lệnh Cut tệp DiChuyen.txt (Bước 9b)"><img decoding="async" src="ảnh báo cáo/Hình 11.jpg" alt="Hình 11" loading="lazy"/><figcaption><span>Hình 11 — Cut tệp</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 12.jpg" data-cap="Hình 12 — Dán tệp DiChuyen.txt sang thư mục TaiLieu (Bước 9c)"><img decoding="async" src="ảnh báo cáo/Hình 12.jpg" alt="Hình 12" loading="lazy"/><figcaption><span>Hình 12 — Paste chuyển vị trí</span></figcaption></figure>
               </div>
             </article>
 
@@ -2264,7 +2278,7 @@
               <div class="step-head"><span class="step-num">10</span><div><h3 style="font-size:15px;">Xóa tệp tin tạm thời</h3><span class="pill pill-warn" style="font-size:10.5px;">Delete → Recycle Bin</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Trong thư mục <code>TaiLieu</code>, chọn tệp bản sao <code>GhiChuQuanTrong.txt</code> → chuột phải chọn <strong>Delete</strong>. Tệp không mất hẳn mà được đưa vào <strong>Recycle Bin</strong> để có thể cứu lại nếu xóa nhầm.</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 13.jpg" data-cap="Hình 13 — Xóa tạm thời GhiChuQuanTrong.txt vào Thùng rác (Bước 10)"><img src="ảnh báo cáo/Hình 13.jpg" alt="Hình 13" loading="lazy"/><figcaption><span>Hình 13</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 13.jpg" data-cap="Hình 13 — Xóa tạm thời GhiChuQuanTrong.txt vào Thùng rác (Bước 10)"><img decoding="async" src="ảnh báo cáo/Hình 13.jpg" alt="Hình 13" loading="lazy"/><figcaption><span>Hình 13</span></figcaption></figure>
               </div>
             </article>
 
@@ -2272,7 +2286,7 @@
               <div class="step-head"><span class="step-num">11</span><div><h3 style="font-size:15px;">Xóa tệp tin vĩnh viễn</h3><span class="pill pill-rose" style="font-size:10.5px;">Shift + Delete</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Chọn <code>DiChuyen.txt</code>, nhấn giữ <span class="kbd">Shift + Delete</span>. Hộp thoại cảnh báo xuất hiện hỏi xác nhận xóa vĩnh viễn không qua Thùng rác — cần đọc kỹ tên tệp trước khi nhấn <strong>Yes</strong>.</p>
               <div class="step-imgs">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 14.jpg" data-cap="Hình 14 — Hộp thoại xác nhận xóa vĩnh viễn DiChuyen.txt (Bước 11)"><img src="ảnh báo cáo/Hình 14.jpg" alt="Hình 14" loading="lazy"/><figcaption><span>Hình 14</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 14.jpg" data-cap="Hình 14 — Hộp thoại xác nhận xóa vĩnh viễn DiChuyen.txt (Bước 11)"><img decoding="async" src="ảnh báo cáo/Hình 14.jpg" alt="Hình 14" loading="lazy"/><figcaption><span>Hình 14</span></figcaption></figure>
               </div>
             </article>
 
@@ -2280,7 +2294,7 @@
               <div class="step-head"><span class="step-num">12</span><div><h3 style="font-size:15px;">Khôi phục tệp tin từ Thùng rác (Tùy chọn hoàn thiện)</h3><span class="pill pill-ok" style="font-size:10.5px;">Recycle Bin → Restore</span></div></div>
               <p style="font-size:13.5px;color:var(--text-secondary);">Mở biểu tượng <strong>Recycle Bin</strong> trên màn hình nền, tìm lại <code>GhiChuQuanTrong.txt</code> vừa xóa ở Bước 10, nhấp chuột phải và chọn <strong>Restore</strong>. Tệp lập tức quay về đúng thư mục <code>TaiLieu</code> như ban đầu.</p>
               <div class="step-imgs" style="max-width:520px;">
-                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 15.jpg" data-cap="Hình 15 — Khôi phục GhiChuQuanTrong.txt từ Recycle Bin về vị trí cũ (Bước 12)"><img src="ảnh báo cáo/Hình 15.jpg" alt="Hình 15" loading="lazy"/><figcaption><span>Hình 15 — Restore từ Recycle Bin</span></figcaption></figure>
+                <figure class="report-fig" data-lb="ảnh báo cáo/Hình 15.jpg" data-cap="Hình 15 — Khôi phục GhiChuQuanTrong.txt từ Recycle Bin về vị trí cũ (Bước 12)"><img decoding="async" src="ảnh báo cáo/Hình 15.jpg" alt="Hình 15" loading="lazy"/><figcaption><span>Hình 15 — Restore từ Recycle Bin</span></figcaption></figure>
               </div>
             </article>
           </div>
@@ -2334,7 +2348,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
-        <img src="assets/track_2_loupe.png?v=4" alt="" class="charm-track" aria-hidden="true" />
+        <img decoding="async" loading="lazy" src="assets/track_2_loupe.png?v=4" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 2 (mục 2.4)</span>
           <span class="pill pill-navy">Chương 2: Khai thác dữ liệu và thông tin</span>
@@ -2352,7 +2366,7 @@
           </div>
         </div>
         <div class="pdf-frame-wrap">
-          <iframe src="https://drive.google.com/file/d/13RrGZOVWQOBzmHH3P6NFy079z6qpV43C/preview" title="Báo cáo gốc Tuần 2 - Tìm kiếm và đánh giá thông tin học thuật" loading="lazy" allow="autoplay"></iframe>
+          <iframe data-src="https://drive.google.com/file/d/13RrGZOVWQOBzmHH3P6NFy079z6qpV43C/preview" title="Báo cáo gốc Tuần 2 - Tìm kiếm và đánh giá thông tin học thuật" loading="lazy" allow="autoplay"></iframe>
         </div>
       </div>
 
@@ -2403,9 +2417,9 @@
           </div>
 
           <div class="grid-3" style="margin-top:18px;">
-            <figure class="report-fig" data-lb="ảnh báo cáo/Hình 16.jpg" data-cap="Hình 16 — Minh chứng 1: Tìm kiếm tài liệu học thuật bằng toán tử Boolean trên Google Scholar"><img src="ảnh báo cáo/Hình 16.jpg" alt="Hình 16" loading="lazy"/><figcaption><span>Hình 16 — Google Scholar</span></figcaption></figure>
-            <figure class="report-fig" data-lb="ảnh báo cáo/Hình 17.jpg" data-cap="Hình 17 — Minh chứng 2: Truy cập toàn văn bài báo khoa học trên ScienceDirect (Elsevier)"><img src="ảnh báo cáo/Hình 17.jpg" alt="Hình 17" loading="lazy"/><figcaption><span>Hình 17 — ScienceDirect</span></figcaption></figure>
-            <figure class="report-fig" data-lb="ảnh báo cáo/Hình 18.jpg" data-cap="Hình 18 — Minh chứng 3: Đối chiếu tìm kiếm tài liệu từ nguồn mở trên Internet"><img src="ảnh báo cáo/Hình 18.jpg" alt="Hình 18" loading="lazy"/><figcaption><span>Hình 18 — Nguồn mở</span></figcaption></figure>
+            <figure class="report-fig" data-lb="ảnh báo cáo/Hình 16.jpg" data-cap="Hình 16 — Minh chứng 1: Tìm kiếm tài liệu học thuật bằng toán tử Boolean trên Google Scholar"><img decoding="async" src="ảnh báo cáo/Hình 16.jpg" alt="Hình 16" loading="lazy"/><figcaption><span>Hình 16 — Google Scholar</span></figcaption></figure>
+            <figure class="report-fig" data-lb="ảnh báo cáo/Hình 17.jpg" data-cap="Hình 17 — Minh chứng 2: Truy cập toàn văn bài báo khoa học trên ScienceDirect (Elsevier)"><img decoding="async" src="ảnh báo cáo/Hình 17.jpg" alt="Hình 17" loading="lazy"/><figcaption><span>Hình 17 — ScienceDirect</span></figcaption></figure>
+            <figure class="report-fig" data-lb="ảnh báo cáo/Hình 18.jpg" data-cap="Hình 18 — Minh chứng 3: Đối chiếu tìm kiếm tài liệu từ nguồn mở trên Internet"><img decoding="async" src="ảnh báo cáo/Hình 18.jpg" alt="Hình 18" loading="lazy"/><figcaption><span>Hình 18 — Nguồn mở</span></figcaption></figure>
           </div>
         </div>
 
@@ -2525,7 +2539,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
-        <img src="assets/track_3_fountain_pen.png?v=4" alt="" class="charm-track" aria-hidden="true" />
+        <img decoding="async" loading="lazy" src="assets/track_3_fountain_pen.png?v=4" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 2 (mục 3.4)</span>
           <span class="pill pill-navy">Chương 3: Tổng quan về trí tuệ nhân tạo</span>
@@ -2543,7 +2557,7 @@
           </div>
         </div>
         <div class="pdf-frame-wrap">
-          <iframe src="https://drive.google.com/file/d/1Q2pk0EIzvmh2EWaxMzugowMqBAgi-9Rg/preview" title="Báo cáo gốc Tuần 3 - Viết Prompt hiệu quả" loading="lazy" allow="autoplay"></iframe>
+          <iframe data-src="https://drive.google.com/file/d/1Q2pk0EIzvmh2EWaxMzugowMqBAgi-9Rg/preview" title="Báo cáo gốc Tuần 3 - Viết Prompt hiệu quả" loading="lazy" allow="autoplay"></iframe>
         </div>
       </div>
 
@@ -2673,7 +2687,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
-        <img src="assets/track_4_compass.png?v=4" alt="" class="charm-track" aria-hidden="true" />
+        <img decoding="async" loading="lazy" src="assets/track_4_compass.png?v=4" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 3 (mục 4.4)</span>
           <span class="pill pill-navy">Chương 4: Giao tiếp và hợp tác trong môi trường số</span>
@@ -2691,7 +2705,7 @@
           </div>
         </div>
         <div class="pdf-frame-wrap">
-          <iframe src="https://drive.google.com/file/d/1af720OxS-ZCWTre7mmRwlv74h0RJG4HF/preview" title="Báo cáo gốc Tuần 4 - Công cụ hợp tác trực tuyến" loading="lazy" allow="autoplay"></iframe>
+          <iframe data-src="https://drive.google.com/file/d/1af720OxS-ZCWTre7mmRwlv74h0RJG4HF/preview" title="Báo cáo gốc Tuần 4 - Công cụ hợp tác trực tuyến" loading="lazy" allow="autoplay"></iframe>
         </div>
       </div>
 
@@ -2826,7 +2840,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
-        <img src="assets/track_5_camera.png?v=4" alt="" class="charm-track" aria-hidden="true" />
+        <img decoding="async" loading="lazy" src="assets/track_5_camera.png?v=4" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 2 (mục 5.4)</span>
           <span class="pill pill-navy">Chương 5: Sáng tạo nội dung số</span>
@@ -2844,7 +2858,7 @@
           </div>
         </div>
         <div class="pdf-frame-wrap">
-          <iframe src="https://drive.google.com/file/d/1WmLulCf6WahjStaoru3SeJtrP3C71T2a/preview" title="Báo cáo gốc Tuần 5 - Sử dụng AI tạo sinh để sáng tạo nội dung" loading="lazy" allow="autoplay"></iframe>
+          <iframe data-src="https://drive.google.com/file/d/1WmLulCf6WahjStaoru3SeJtrP3C71T2a/preview" title="Báo cáo gốc Tuần 5 - Sử dụng AI tạo sinh để sáng tạo nội dung" loading="lazy" allow="autoplay"></iframe>
         </div>
       </div>
 
@@ -2992,7 +3006,7 @@
       </div>
 
       <div class="navy-card lesson-hero">
-        <img src="assets/track_6_wax_seal.png?v=3" alt="" class="charm-track" aria-hidden="true" />
+        <img decoding="async" loading="lazy" src="assets/track_6_wax_seal.png?v=3" alt="" class="charm-track" aria-hidden="true" />
         <div class="lesson-hero-top">
           <span class="pill pill-navy">Bài tập 4 (mục 6.4)</span>
           <span class="pill pill-navy">Chương 6: An toàn và liêm chính học thuật trong môi trường số</span>
@@ -3010,7 +3024,7 @@
           </div>
         </div>
         <div class="pdf-frame-wrap">
-          <iframe src="https://drive.google.com/file/d/1EoQY2aNyGuWw2IVMEWeJDpCj6xGRKC1v/preview" title="Báo cáo gốc Tuần 6 - Sử dụng AI có trách nhiệm" loading="lazy" allow="autoplay"></iframe>
+          <iframe data-src="https://drive.google.com/file/d/1EoQY2aNyGuWw2IVMEWeJDpCj6xGRKC1v/preview" title="Báo cáo gốc Tuần 6 - Sử dụng AI có trách nhiệm" loading="lazy" allow="autoplay"></iframe>
         </div>
       </div>
 
@@ -3089,7 +3103,7 @@
                 <p style="font-size:13.6px;color:#DBEAFE;" id="pdAction">Tự lập sơ đồ ý tưởng (mindmap) và phác thảo concept sự kiện trên giấy trước khi mở AI; chỉ dùng AI để đặt câu hỏi phản biện lại dàn ý của chính mình.</p>
               </div>
             </div>
-            <figure class="report-fig" data-lb="ảnh báo cáo/Hình 44.jpg" data-cap="Hình 44 — Infographic tổng hợp 6 nguyên tắc sử dụng AI có trách nhiệm trong học thuật (Bài 6)"><img src="ảnh báo cáo/Hình 44.jpg" alt="Hình 44 - Infographic sử dụng AI có trách nhiệm trong học thuật" loading="lazy"/><figcaption><span>Hình 44 — Poster nguyên tắc AI</span></figcaption></figure>
+            <figure class="report-fig" data-lb="ảnh báo cáo/Hình 44.jpg" data-cap="Hình 44 — Infographic tổng hợp 6 nguyên tắc sử dụng AI có trách nhiệm trong học thuật (Bài 6)"><img decoding="async" src="ảnh báo cáo/Hình 44.jpg" alt="Hình 44 - Infographic sử dụng AI có trách nhiệm trong học thuật" loading="lazy"/><figcaption><span>Hình 44 — Poster nguyên tắc AI</span></figcaption></figure>
           </div>
           <p style="margin-top:16px;font-size:13.6px;color:var(--text-secondary);"><strong>Bài học đọng lại:</strong> Ranh giới giữa hỗ trợ hợp lý và gian lận học thuật bắt đầu đúng lúc ta thôi không tự nghĩ nữa. Dùng AI tử tế là luôn kiểm chứng nguồn gốc, bảo vệ dữ liệu ngân sách – thông tin cá nhân không tải lên nền tảng mở, minh bạch công cụ đã dùng và giữ bằng được cảm xúc văn hóa rất riêng của người làm sự kiện.</p>
         </div>
@@ -3128,7 +3142,7 @@
             <div style="display:flex;justify-content:center;">
               <div class="navy-card tilt-card" style="width:min(320px,100%);text-align:center;padding:28px 22px;">
                 <div class="tilt-sheen"></div>
-                <img src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than phiên bản sưu tầm Trái Tim Lành Lặn" style="width:168px;height:168px;margin:0 auto 14px;display:block;object-fit:contain;animation:spinVinyl 14s linear infinite;filter:drop-shadow(0 18px 34px rgba(0,0,0,0.48));" />
+                <img decoding="async" loading="lazy" src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than phiên bản sưu tầm Trái Tim Lành Lặn" style="width:168px;height:168px;margin:0 auto 14px;display:block;object-fit:contain;animation:spinVinyl 14s linear infinite;" />
                 <div style="font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:2.3rem;color:#FFFFFF;line-height:1.05;">trái tim lành lặn</div>
                 <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.2em;color:#BAE6FD;margin-top:6px;">COLLECTOR’S EDITION • 2026</div>
               </div>
@@ -3296,7 +3310,7 @@
     <div class="footer-inner">
       <div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
-          <img src="avt.jpg" alt="Võ Thị Phương Lam" style="width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid #7DD3FC;" />
+          <img decoding="async" src="avt.jpg" alt="Võ Thị Phương Lam" style="width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid #7DD3FC;" />
           <div>
             <div style="font-size:15px;font-weight:800;">Võ Thị Phương Lam</div>
             <div style="font-size:12px;color:#BFDBFE;">MSSV: 24090705 · Quản lý giải trí và sự kiện</div>
@@ -3333,7 +3347,7 @@
 
   <div class="floating-player" id="floatingPlayer" aria-label="Trình phát Wrong Times">
     <button class="mini-vinyl-btn" id="miniVinylBtn" aria-label="Phát hoặc tạm dừng Wrong Times">
-      <img src="avt.jpg" alt="" />
+      <img decoding="async" src="avt.jpg" alt="" />
     </button>
     <div class="fp-meta">
       <div class="fp-title">Wrong Times <span class="eq-bars" id="eqBars"><span></span><span></span><span></span></span></div>
@@ -3365,7 +3379,7 @@
     <button class="lb-ctrl lb-prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
     <button class="lb-ctrl lb-next" id="lbNext" aria-label="Ảnh tiếp theo">›</button>
     <div class="lb-inner">
-      <img class="lb-img" id="lbImg" src="" alt="" />
+      <img decoding="async" loading="lazy" class="lb-img" id="lbImg" src="" alt="" />
       <div class="lb-caption" id="lbCap"></div>
     </div>
   </div>
@@ -3455,7 +3469,12 @@
       if (!VALID_ROUTES.includes(route)) route = 'about';
       $$('.view').forEach(v => v.classList.remove('active'));
       const target = $('#view-' + route);
-      if (target) target.classList.add('active');
+      if (target) {
+        target.classList.add('active');
+        target.querySelectorAll('iframe[data-src]').forEach(fr => {
+          if (!fr.getAttribute('src')) fr.setAttribute('src', fr.dataset.src);
+        });
+      }
       $$('.nav-btn').forEach(b => b.classList.remove('active'));
       if (route.startsWith('bai-')) projectsNavBtn.classList.add('active');
       else { const ab = $(`.nav-btn[data-route="${route}"]`); if (ab) ab.classList.add('active'); }
@@ -3555,133 +3574,123 @@
       if (reducedMotion) return;
       const canvas = $('#ambient-canvas');
       const ctx = canvas.getContext('2d', { alpha: true });
-      let W = 0, H = 0, mx = 0, my = 0, t = 0;
+      let W = 0, H = 0, mx = 0, t = 0;
 
-      // Pre-render soft radial bokeh glow sprite once (zero per-frame gradient allocations!)
+      // Pre-render all 3 particle types ONCE as tiny offscreen bitmap sprites
+      // -> ZERO per-frame createRadialGradient, stroke(), or fillText() glyph lookups!
       const bokehSprite = document.createElement('canvas');
-      bokehSprite.width = bokehSprite.height = 48;
+      bokehSprite.width = bokehSprite.height = 40;
       const bctx = bokehSprite.getContext('2d');
-      const bgrad = bctx.createRadialGradient(24, 24, 0, 24, 24, 23);
+      const bgrad = bctx.createRadialGradient(20, 20, 0, 20, 20, 19);
       bgrad.addColorStop(0, 'rgba(255,255,255,0.95)');
-      bgrad.addColorStop(0.35, 'rgba(240,246,255,0.62)');
-      bgrad.addColorStop(0.72, 'rgba(202,220,248,0.18)');
-      bgrad.addColorStop(1, 'rgba(202,220,248,0)');
+      bgrad.addColorStop(0.4, 'rgba(230,242,255,0.58)');
+      bgrad.addColorStop(0.75, 'rgba(186,230,253,0.16)');
+      bgrad.addColorStop(1, 'rgba(186,230,253,0)');
       bctx.fillStyle = bgrad;
-      bctx.fillRect(0, 0, 48, 48);
+      bctx.fillRect(0, 0, 40, 40);
+
+      const crystalSprite = document.createElement('canvas');
+      crystalSprite.width = crystalSprite.height = 32;
+      const cctx = crystalSprite.getContext('2d');
+      cctx.translate(16, 16);
+      cctx.strokeStyle = 'rgba(255,255,255,0.95)';
+      cctx.lineWidth = 1.6;
+      cctx.lineCap = 'round';
+      for (let k = 0; k < 3; k++) {
+        cctx.beginPath(); cctx.moveTo(-11, 0); cctx.lineTo(11, 0); cctx.stroke();
+        cctx.beginPath(); cctx.moveTo(6.5, 0); cctx.lineTo(9.5, -3.5); cctx.moveTo(6.5, 0); cctx.lineTo(9.5, 3.5); cctx.stroke();
+        cctx.beginPath(); cctx.moveTo(-6.5, 0); cctx.lineTo(-9.5, -3.5); cctx.moveTo(-6.5, 0); cctx.lineTo(-9.5, 3.5); cctx.stroke();
+        cctx.rotate(Math.PI / 3);
+      }
+
+      const noteSprite = document.createElement('canvas');
+      noteSprite.width = noteSprite.height = 28;
+      const nctx = noteSprite.getContext('2d');
+      nctx.fillStyle = 'rgba(224,242,254,0.92)';
+      nctx.font = '700 17px sans-serif';
+      nctx.textAlign = 'center';
+      nctx.textBaseline = 'middle';
+      nctx.fillText('♪', 14, 15);
 
       function resize() {
-        // DPR 1 keeps fill-rate silky fast on high-DPI Windows laptops
-        W = canvas.width = window.innerWidth;
-        H = canvas.height = window.innerHeight;
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = W; canvas.height = H;
       }
       resize();
-      window.addEventListener('resize', resize, { passive: true });
+      let rszTimer = 0;
+      window.addEventListener('resize', () => { clearTimeout(rszTimer); rszTimer = setTimeout(resize, 180); }, { passive: true });
       window.addEventListener('mousemove', (e) => {
-        mx = (e.clientX / (W || 1) - 0.5) * 20;
-        my = (e.clientY / (H || 1) - 0.5) * 12;
+        mx = (e.clientX / Math.max(1, W) - 0.5);
       }, { passive: true });
 
-      const notes = ['♪', '♫', '♬'];
-      const POOL = 104;
-      const parts = [];
+      const POOL = 58;
+      const flakes = [];
       for (let i = 0; i < POOL; i++) {
-        const depth = 0.3 + Math.random() * 0.7;
-        const type = i % 15 === 0 ? 'note' : i % 5 === 0 ? 'crystal' : 'orb';
-        parts.push({
-          type, depth,
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: type === 'crystal' ? (3.5 + depth * 4.8) : (2.2 + depth * 6.2),
-          vx: (Math.random() - 0.5) * 0.32,
-          vy: type === 'note' ? -(0.22 + Math.random() * 0.32) : (0.28 + depth * 0.8),
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.018,
-          phase: Math.random() * Math.PI * 2,
-          twinkleSpd: 0.016 + Math.random() * 0.022,
-          glyph: notes[i % notes.length],
-          a: 0.28 + depth * 0.5
+        const roll = Math.random();
+        const kind = roll < 0.62 ? 'bokeh' : roll < 0.88 ? 'crystal' : 'note';
+        const depth = 0.45 + Math.random() * 1.05;
+        flakes.push({
+          kind, depth,
+          x: Math.random() * (W || 1440),
+          y: Math.random() * (H || 900),
+          vy: (0.45 + Math.random() * 0.65) * depth,
+          vx: (Math.random() - 0.5) * 0.35,
+          size: (kind === 'bokeh' ? 14 : 18) * (0.65 + depth * 0.5),
+          alpha: (kind === 'note' ? 0.5 : 0.42 + depth * 0.32),
+          phase: Math.random() * Math.PI * 2
         });
       }
 
-      function drawCrystal(x, y, r, rot) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot);
-        ctx.strokeStyle = 'rgba(244,249,255,0.9)';
-        ctx.lineWidth = Math.max(0.9, r * 0.14);
-        ctx.beginPath();
-        for (let k = 0; k < 3; k++) {
-          const ang = (k * Math.PI) / 3;
-          const c = Math.cos(ang) * r, s = Math.sin(ang) * r;
-          ctx.moveTo(-c, -s); ctx.lineTo(c, s);
-        }
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      function tick() {
+      let lastFrame = 0;
+      function tick(now) {
         requestAnimationFrame(tick);
         if (document.hidden || document.body.classList.contains('intro-locked') || snowMode === 'off') {
           if (snowMode === 'off') ctx.clearRect(0, 0, W, H);
           return;
         }
-        t += 0.008;
-        const heavy = snowMode === 'heavy';
-        const count = heavy ? 86 : 44;
-        const speedMul = heavy ? 1.75 : 1.0;
-        const breeze = Math.sin(t * 0.9) * 0.4 + Math.sin(t * 2.0) * 0.15 + (heavy ? 1.25 : 0.15);
-
+        // ~35 FPS ambient snow looks silky smooth & halves GPU fill-rate
+        if (now - lastFrame < 26) return;
+        lastFrame = now;
+        t += 0.022;
         ctx.clearRect(0, 0, W, H);
-        for (let i = 0; i < count; i++) {
-          const p = parts[i];
-          p.phase += p.twinkleSpd * speedMul;
-          p.x += (p.vx + breeze * p.depth + Math.sin(p.phase) * 0.55) * (p.type === 'note' ? 0.45 : 1);
-          p.y += p.vy * speedMul;
-          p.rot += p.vr * speedMul;
-          if (p.type === 'note') {
-            if (p.y < -28) { p.y = H + 22; p.x = Math.random() * W; }
-          } else if (p.y > H + 24) {
-            p.y = -24; p.x = Math.random() * W;
-          }
-          if (p.x > W + 28) p.x = -22;
-          if (p.x < -28) p.x = W + 22;
+        const heavy = snowMode === 'heavy';
+        const count = heavy ? 58 : 28;
+        const speedMul = heavy ? 2.1 : 1;
+        const wind = heavy ? 1.85 : 0.22;
 
-          const dx = p.x + mx * p.depth * 0.6;
-          const dy = p.y + my * p.depth * 0.4;
-          ctx.globalAlpha = Math.min(0.92, p.a * (heavy ? 1.1 : 1));
-          if (p.type === 'orb') {
-            const s = p.r * 3.0;
-            ctx.drawImage(bokehSprite, dx - s * 0.5, dy - s * 0.5, s, s);
-          } else if (p.type === 'crystal') {
-            drawCrystal(dx, dy, p.r, p.rot);
-          } else {
-            ctx.fillStyle = 'rgba(220,234,255,0.85)';
-            ctx.font = `700 ${11 + Math.round(p.r)}px sans-serif`;
-            ctx.fillText(p.glyph, dx, dy);
-          }
+        for (let i = 0; i < count; i++) {
+          const p = flakes[i];
+          p.y += p.vy * speedMul;
+          p.x += (p.vx + Math.sin(t + p.phase) * 0.38 + wind * 0.35) * p.depth;
+          if (p.y > H + 30) { p.y = -24; p.x = Math.random() * W; }
+          if (p.x > W + 30) p.x = -24;
+          else if (p.x < -30) p.x = W + 24;
+
+          const dx = p.x + mx * -14 * p.depth;
+          ctx.globalAlpha = heavy ? Math.min(1, p.alpha * 1.12) : p.alpha;
+          const spr = p.kind === 'bokeh' ? bokehSprite : p.kind === 'crystal' ? crystalSprite : noteSprite;
+          ctx.drawImage(spr, dx - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
         }
         ctx.globalAlpha = 1;
       }
       requestAnimationFrame(tick);
     })();
-    $('#snowToggleBtn').addEventListener('click', (e) => {
-      const btn = e.currentTarget;
+
+    const snowBtn = $('#snowToggleBtn');
+    if (snowBtn) snowBtn.addEventListener('click', () => {
       if (snowMode === 'chill') {
         snowMode = 'heavy';
-        document.body.classList.remove('snow-off');
-        btn.classList.add('blizzard');
+        snowBtn.classList.add('active');
         $('#snowLbl').textContent = 'Bão tuyết';
         showToast('❄ Đã bật chế độ Bão tuyết bồng bềnh');
       } else if (snowMode === 'heavy') {
         snowMode = 'off';
-        document.body.classList.add('snow-off');
-        btn.classList.remove('blizzard');
+        snowBtn.classList.remove('active');
         $('#snowLbl').textContent = 'Tắt tuyết';
-        showToast('Đã tạm dừng tuyết rơi');
+        showToast('Đã tạm tắt nền tuyết rơi');
       } else {
         snowMode = 'chill';
-        document.body.classList.remove('snow-off');
-        btn.classList.remove('blizzard');
+        snowBtn.classList.remove('active');
         $('#snowLbl').textContent = 'Tuyết chill';
         showToast('❄ Đã bật nền Tuyết chill dịu êm');
       }
@@ -3693,37 +3702,40 @@
     (function initSnowCursor() {
       const cur = $('#custom-snow-cursor');
       if (!cur || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      let cx = -100, cy = -100, curRaf = 0, lastTrail = 0;
+      let cx = -100, cy = -100, lastTarget = null, curRaf = 0;
       document.addEventListener('mousemove', (e) => {
-        cx = e.clientX; cy = e.clientY;
+        cx = e.clientX; cy = e.clientY; lastTarget = e.target;
         if (!curRaf) {
           curRaf = requestAnimationFrame(() => {
             curRaf = 0;
             cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+            const isHot = !!(lastTarget && lastTarget.closest && lastTarget.closest('button, a, [role="button"], .chapter-chip, .b-chip, .source-card, .principle-card, .tree-node, .report-fig'));
+            cur.classList.toggle('hovering', isHot);
           });
         }
-        const isHot = !!(e.target && e.target.closest && e.target.closest('button, a, [role="button"], .chapter-chip, .b-chip, .source-card, .principle-card, .staff-note-group, .tree-node, .report-fig'));
-        cur.classList.toggle('hovering', isHot);
-        const now = performance.now();
-        if (!reducedMotion && now - lastTrail > 240) {
-          lastTrail = now;
+      }, { passive: true });
+      document.addEventListener('pointerdown', (e) => {
+        cur.classList.add('clicking');
+        if (reducedMotion) return;
+        const glyphs = ['❄', '✦', '✧'];
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 6; i++) {
           const sp = document.createElement('span');
           sp.className = 'click-sparkle';
-          sp.textContent = Math.random() > 0.5 ? '✦' : '❄';
-          sp.style.left = cx + 'px'; sp.style.top = cy + 'px';
-          sp.style.setProperty('--dx', `${(Math.random() - 0.5) * 16}px`);
-          sp.style.setProperty('--dy', `${10 + Math.random() * 12}px`);
-          sp.style.setProperty('--rot', '90deg');
-          sp.style.fontSize = '9px';
-          document.body.appendChild(sp);
-          setTimeout(() => sp.remove(), 550);
+          sp.textContent = glyphs[i % glyphs.length];
+          const ang = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.45;
+          const dist = 24 + Math.random() * 28;
+          sp.style.left = e.clientX + 'px'; sp.style.top = e.clientY + 'px';
+          sp.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+          sp.style.setProperty('--dy', `${Math.sin(ang) * dist}px`);
+          sp.style.setProperty('--rot', `${(Math.random() - 0.5) * 140}deg`);
+          frag.appendChild(sp);
+          setTimeout(() => sp.remove(), 520);
         }
+        document.body.appendChild(frag);
       }, { passive: true });
-      document.addEventListener('mousedown', (e) => {
-        cur.classList.add('clicking');
-        burstSparkles(e.clientX, e.clientY, 9, ['❄','✦','♪','✧']);
-      });
-      document.addEventListener('mouseup', () => cur.classList.remove('clicking'));
+      document.addEventListener('pointerup', () => cur.classList.remove('clicking'), { passive: true });
+      document.addEventListener('visibilitychange', () => document.body.classList.toggle('page-hidden', document.hidden));
     })();
 
     /* =====================================================
