@@ -234,7 +234,33 @@
     }
 
     /* =========================================================
-       MINIMAL ZERO-LAG COBALT GATEFOLD INTRO
+       ROTATING CORNER MUSIC STAMP (Requested!)
+       ========================================================= */
+    .corner-spin-stamp {
+      position: fixed;
+      top: 88px;
+      right: 14px;
+      width: 58px;
+      height: 58px;
+      z-index: 105;
+      pointer-events: auto;
+      cursor: pointer;
+      filter: drop-shadow(0 8px 18px rgba(6,19,59,0.38));
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .corner-spin-stamp:hover { transform: scale(1.12); }
+    .corner-spin-stamp svg { width: 100%; height: 100%; animation: spinSlow 14s linear infinite; }
+    .corner-spin-stamp .stamp-center-note {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      color: #FFFFFF; font-size: 18px; font-weight: 700;
+      text-shadow: 0 0 10px rgba(56,189,248,0.9);
+      pointer-events: none;
+    }
+    @media (max-width: 720px) { .corner-spin-stamp { display: none; } }
+
+    /* =========================================================
+       FULLSCREEN GATEFOLD INTRO (With Sky Flyers + 2 Note Anglers!)
        ========================================================= */
     #album-intro-gate {
       position: fixed;
@@ -244,120 +270,346 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: #0B2265;
-      transition: opacity 0.55s var(--ease-out), visibility 0.55s;
+      background: radial-gradient(circle at 50% 35%, #1D4ED8 0%, #0B2265 48%, #06133B 100%);
+      transition: opacity 0.9s var(--ease-out), visibility 0.9s;
     }
-    #album-intro-gate.opening .intro-door-left { transform: translate3d(-102%, 0, 0); }
-    #album-intro-gate.opening .intro-door-right { transform: translate3d(102%, 0, 0); }
-    #album-intro-gate.opening .intro-center-plaque { opacity: 0; transform: scale(1.06); }
+    #album-intro-gate.opening .intro-door-left { transform: translateX(-105%); }
+    #album-intro-gate.opening .intro-door-right { transform: translateX(105%); }
+    #album-intro-gate.opening .intro-center-plaque { opacity: 0; transform: scale(1.14) rotate(8deg); }
+    #album-intro-gate.opening .intro-sky-layer,
+    #album-intro-gate.opening .intro-ocean-wave { opacity: 0; }
     #album-intro-gate.gone { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .intro-door-left, .intro-door-right {
       position: absolute;
       top: 0; bottom: 0;
-      width: 50.2%;
-      background: linear-gradient(155deg, #0B2265 0%, #143A8F 52%, #1D4ED8 100%);
-      transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
-      will-change: transform;
+      width: 50.4%;
+      background: linear-gradient(160deg, #06133B 0%, #0B2265 55%, #143A8F 100%);
+      transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
       z-index: 1;
+      overflow: hidden;
     }
-    .intro-door-left { left: 0; border-right: 1px solid rgba(186, 230, 253, 0.24); }
-    .intro-door-right { right: 0; border-left: 1px solid rgba(186, 230, 253, 0.24); }
+    .intro-door-left { left: 0; border-right: 1px solid rgba(186,230,253,0.22); }
+    .intro-door-right { right: 0; border-left: 1px solid rgba(186,230,253,0.22); }
+    .intro-peeking-vinyl {
+      position: absolute;
+      top: 50%;
+      width: 460px; height: 460px;
+      margin-top: -230px;
+      border-radius: 50%;
+      background: url('assets/vinyl_audiophile.png?v=3') center / contain no-repeat;
+      filter: drop-shadow(0 0 42px rgba(56,189,248,0.28));
+      animation: spinSlow 24s linear infinite;
+      opacity: 0.88;
+    }
+    .intro-door-left .intro-peeking-vinyl { left: -240px; }
+    .intro-door-right .intro-peeking-vinyl { right: -240px; animation-direction: reverse; }
 
+    /* Stage string lights swaying from top */
+    .intro-lights {
+      position: absolute;
+      top: -6px; left: 0; right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 4%;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .intro-light-sway {
+      display: flex; flex-direction: column; align-items: center;
+      transform-origin: top center;
+      animation: bulbSway 5.4s ease-in-out infinite;
+    }
+    .intro-light-wire { width: 1.2px; height: var(--wh, 42px); background: linear-gradient(180deg, rgba(186,230,253,0.25), rgba(186,230,253,0.65)); }
+    .intro-light-lantern {
+      width: 30px; height: auto; display: block; margin-top: -2px;
+      filter: drop-shadow(0 0 18px rgba(196,216,252,0.55));
+      animation: bulbGlow 3.6s ease-in-out infinite;
+    }
+    @keyframes bulbSway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @keyframes bulbGlow { 0%,100% { opacity: 0.78; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.14); } }
+
+    /* Intro Sky Interactive Layer (2 winged musicians shooting laser to melt clouds!) */
+    .intro-sky-layer {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 36vh;
+      z-index: 6;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    #intro-sky-beams { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .sky-beam { stroke: #7DD3FC; stroke-width: 3; stroke-dasharray: 8 6; filter: drop-shadow(0 0 10px #38BDF8); animation: beamFade 0.55s ease forwards; }
+    @keyframes beamFade { 0% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: -40; } }
+    .sky-flyer {
+      position: absolute;
+      top: 28px;
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(0 8px 20px rgba(56,189,248,0.5));
+      transition: transform 0.25s var(--ease-spring);
+    }
+    .sky-flyer:hover { transform: scale(1.12); }
+    .sky-flyer-left { left: clamp(16px, 5vw, 72px); animation: floatGentle 4.2s ease-in-out infinite; }
+    .sky-flyer-right { right: clamp(16px, 5vw, 72px); animation: floatGentle 4.8s ease-in-out infinite reverse; }
+    .sky-wing { transform-box: fill-box; transform-origin: center; animation: wingFlap 1.2s ease-in-out infinite; }
+    @keyframes wingFlap { 0%,100% { transform: scaleY(1) rotate(0deg); } 50% { transform: scaleY(0.76) rotate(5deg); } }
+    .sky-cloud-obj {
+      position: absolute;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.4s var(--ease-spring), opacity 0.4s ease;
+    }
+    .sky-cloud-obj .cloud-inner { animation: floatGentle 4.6s ease-in-out infinite; }
+    .sky-cloud-obj.melting { animation: cloudMelt 0.5s var(--ease-out) forwards; }
+    @keyframes cloudMelt {
+      0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+      50% { transform: scale(1.25); opacity: 0.9; filter: brightness(2) drop-shadow(0 0 18px #BAE6FD); }
+      100% { transform: scale(0.1) translateY(-16px); opacity: 0; }
+    }
+    .sky-cloud-obj.spawn { animation: cloudPop 0.5s var(--ease-spring) forwards; }
+    @keyframes cloudPop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    /* Center Intro Vinyl Plaque */
     .intro-center-plaque {
       position: relative;
       z-index: 10;
-      width: min(84vw, 376px);
+      width: min(86vw, 410px);
       aspect-ratio: 1;
       display: grid;
       place-items: center;
-      transition: transform 0.45s var(--ease-out), opacity 0.35s ease;
+      transition: transform 0.8s var(--ease-out), opacity 0.6s ease;
+      margin-top: -38px;
     }
-    .intro-ring-minimal {
+    .intro-bloom-halo {
       position: absolute;
-      inset: -18px;
+      inset: -16%;
       border-radius: 50%;
-      border: 1px solid rgba(186, 230, 253, 0.32);
+      border: 1.5px dashed rgba(186,230,253,0.42);
+      display: grid;
+      place-items: center;
+      animation: spinSlow 32s linear infinite;
       pointer-events: none;
     }
-    .intro-vinyl-disc {
+    .intro-bloom-halo.b2 {
+      inset: -26%;
+      border-style: dotted;
+      border-color: rgba(166,188,226,0.32);
+      animation-direction: reverse;
+      animation-duration: 26s;
+    }
+    .intro-disc-main {
+      position: relative;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: url('assets/vinyl_audiophile.png?v=3') center / contain no-repeat;
+      filter: drop-shadow(0 28px 64px rgba(0,0,0,0.55)) drop-shadow(0 0 42px rgba(56,189,248,0.26));
+      display: grid;
+      place-items: center;
+    }
+    .intro-disc-arc {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      animation: spinSlow 24s linear infinite;
-      will-change: transform;
+      width: 100%; height: 100%;
       pointer-events: none;
+      animation: spinSlow 40s linear infinite;
     }
     .intro-label-core {
       position: relative;
       z-index: 2;
-      width: 60%;
-      height: 60%;
+      width: 58%; height: 58%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #2563EB 0%, #143A8F 60%, #0B2265 100%);
-      border: 2.5px solid rgba(224, 242, 254, 0.9);
+      background: radial-gradient(circle at 30% 25%, #2563EB 0%, #143A8F 58%, #0B2265 100%);
+      border: 3px solid rgba(224,242,254,0.85);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45), 0 0 0 6px rgba(11,34,101,0.55);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 18px;
+      color: #F0F7FF;
+    }
+    .intro-script-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.1rem, 7.5vw, 2.75rem);
+      line-height: 1.05;
       color: #FFFFFF;
-    }
-    .intro-kicker {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.18em;
-      color: #BAE6FD;
-      margin-bottom: 6px;
-    }
-    .intro-name {
-      font-family: var(--font-serif);
-      font-style: normal;
-      font-weight: 700;
-      font-size: clamp(1.18rem, 4.2vw, 1.48rem);
-      line-height: 1.22;
-      color: #FFFFFF;
-    }
-    .intro-sub {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 13px;
-      color: #DBEAFE;
-      margin-top: 3px;
+      text-shadow: 0 4px 16px rgba(56,189,248,0.7);
+      transform: rotate(-3deg);
     }
     .intro-open-btn {
-      margin-top: 14px;
-      padding: 9px 20px;
+      margin-top: 12px;
+      padding: 10px 22px;
       border-radius: var(--r-pill);
-      background: #FFFFFF;
+      background: linear-gradient(120deg, #FFFFFF, #E0F2FE, #7DD3FC, #FFFFFF);
+      background-size: 220% 100%;
       color: #0B2265;
       font-weight: 800;
-      font-size: 12.5px;
-      letter-spacing: 0.03em;
-      transition: transform 0.2s var(--ease-spring), background 0.2s ease;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 26px rgba(56,189,248,0.55);
+      animation: shimmer 3.5s linear infinite, floatGentle 3.2s ease-in-out infinite;
+      transition: transform 0.25s var(--ease-spring);
     }
-    .intro-open-btn:hover { transform: scale(1.06); background: #E0F2FE; }
+    .intro-open-btn:hover { transform: scale(1.09); }
 
+    /* Bottom Ocean Soundwave & 2 Gold-Miner Note Anglers */
+    .intro-ocean-wave {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 220px;
+      z-index: 6;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.45s ease;
+    }
+    .wave-layer { position: absolute; left: -10%; bottom: 0; width: 120%; height: 155px; }
+    .wave-l1 { animation: waveMoveA 12s ease-in-out infinite alternate; opacity: 0.52; }
+    .wave-l2 { animation: waveMoveB 15s ease-in-out infinite alternate; opacity: 0.68; bottom: -10px; }
+    .wave-l3 { animation: waveMoveA 9s ease-in-out infinite alternate-reverse; opacity: 0.92; bottom: -22px; }
+    @keyframes waveMoveA { from { transform: translateX(-2%); } to { transform: translateX(3%); } }
+    @keyframes waveMoveB { from { transform: translateX(3%); } to { transform: translateX(-3%); } }
+
+    .angler-boat {
+      position: absolute;
+      bottom: 92px;
+      z-index: 9;
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: left 1.1s var(--ease-out);
+      animation: boatBob 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 12px 22px rgba(8,16,32,0.52));
+    }
+    .angler-boat img { display: block; width: 128px; height: auto; pointer-events: none; user-select: none; }
+    .angler-boat#anglerRight img { width: 136px; }
+    .sky-flyer img { display: block; width: 106px; height: auto; pointer-events: none; user-select: none; }
+    .sky-flyer#flyerRight img { width: 120px; }
+    .sky-cloud-obj img { display: block; width: 112px; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 6px 18px rgba(166,188,226,0.38)); }
+    @keyframes boatBob { 0%,100% { transform: translateY(0) rotate(-1.6deg); } 50% { transform: translateY(-7px) rotate(1.8deg); } }
+    .angler-hook-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; }
+    .wave-catch-note {
+      position: absolute;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(235, 243, 255, 0.22);
+      border: 1.2px solid rgba(226, 238, 255, 0.65);
+      color: #F0F7FF;
+      font-weight: 700;
+      font-size: 15px;
+      display: grid; place-items: center;
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.42), 0 0 18px rgba(166,188,226,0.45);
+      animation: floatGentle 2.8s ease-in-out infinite;
+      z-index: 7;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .angler-score-pill {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      padding: 6px 15px;
+      border-radius: var(--r-pill);
+      background: rgba(14, 27, 49, 0.72);
+      border: 1px solid rgba(186,230,253,0.45);
+      color: #E0F2FE;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .angler-pop {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 15px;
+      color: #FFFFFF;
+      text-shadow: 0 0 12px #38BDF8;
+      pointer-events: none;
+      z-index: 15;
+      animation: popUpFade 0.9s var(--ease-out) forwards;
+    }
+    @keyframes popUpFade {
+      0% { transform: translate(-50%, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(-50%, -44px) scale(1.25); opacity: 0; }
+    }
     .intro-skip-hint {
       position: absolute;
-      bottom: 20px;
-      right: 22px;
+      bottom: 12px;
+      right: 16px;
       z-index: 14;
       pointer-events: auto;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: var(--r-pill);
-      background: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.14);
       color: #E0F2FE;
-      border: 1px solid rgba(186,230,253,0.34);
+      border: 1px solid rgba(186,230,253,0.38);
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 700;
-      transition: background 0.2s ease;
     }
-    .intro-skip-hint:hover { background: rgba(255,255,255,0.22); }
+    @media (max-width: 720px) {
+      .intro-ocean-wave { height: 175px; }
+      .angler-boat { bottom: 84px; }
+      .sky-flyer { transform: scale(0.76); top: 44px; }
+      .intro-score-hint { display: none; }
+    }
+
+    
+    /* =========================================================
+       COBALT VINYL STICKERS & PLAYFUL "RUNG RINH" MOTION
+       ========================================================= */
+    .sleeve-vinyl-spin { position: relative; width: 100%; height: 100%; animation: spinVinyl 15s linear infinite; will-change: transform; }
+    .hero-vinyl-stickers {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 2;
+      filter: drop-shadow(0 2px 5px rgba(6,19,59,0.55));
+    }
+    .goal-vinyl-disc {
+      position: relative;
+      width: 248px; height: 248px;
+      animation: spinVinyl 16s linear infinite;
+      filter: drop-shadow(0 18px 34px rgba(6,19,59,0.42));
+      cursor: pointer;
+      will-change: transform;
+    }
+    .goal-vinyl-disc:hover { animation-duration: 6s; }
+    .goal-vinyl-disc .goal-vinyl-svg {
+      width: 100%; height: 100%;
+      animation: none;
+      filter: none;
+      display: block;
+    }
+    .goal-vinyl-stickers {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 2;
+      filter: drop-shadow(0 2px 4px rgba(6,19,59,0.45));
+    }
+
+    @keyframes rungRinh {
+      0%, 100% { transform: rotate(-1.6deg) translateY(0); }
+      50% { transform: rotate(1.6deg) translateY(-3px); }
+    }
+    @keyframes masteringGlow {
+      0%, 100% { box-shadow: 0 24px 56px -22px rgba(6,19,59,0.6), 0 0 0 1px rgba(125,211,252,0.38); }
+      50% { box-shadow: 0 28px 64px -18px rgba(29,78,216,0.58), 0 0 0 1.5px rgba(186,230,253,0.75); }
+    }
+    .hobby-sticker { animation: rungRinh 4.8s ease-in-out infinite; will-change: transform; }
+    .hobby-sticker:nth-child(2) { animation-delay: 0.7s; animation-duration: 5.2s; }
+    .hobby-sticker:nth-child(3) { animation-delay: 1.4s; animation-duration: 4.5s; }
+    .hobby-sticker:nth-child(4) { animation-delay: 2.1s; animation-duration: 5.5s; }
+    .mastering-card, .studio-mastering-card { animation: masteringGlow 4.2s ease-in-out infinite; }
+    .evo-star { display: inline-block; animation: rungRinh 2.8s ease-in-out infinite; }
+    .chapter-chip.active .evo-disc { animation: spinVinyl 12s linear infinite; }
 
     /* =========================================================
        STICKY GLASS TOPBAR (Animated Soundwave Pill + Blizzard Button)
@@ -1268,21 +1520,73 @@
   </div>
 
   <div id="album-intro-gate" role="dialog" aria-modal="true" aria-label="Mở Digital Album Portfolio">
-    <div class="intro-door-left"></div>
-    <div class="intro-door-right"></div>
+    <div class="intro-door-left"><div class="intro-peeking-vinyl"></div></div>
+    <div class="intro-door-right"><div class="intro-peeking-vinyl"></div></div>
+
+    <div class="intro-lights">
+      <div class="intro-light-sway" style="--wh:24px;animation-delay:0s;"><div class="intro-light-wire"></div><img src="assets/intro_lantern.png?v=5" alt="" class="intro-light-lantern" aria-hidden="true" /></div>
+      <div class="intro-light-sway" style="--wh:52px;animation-delay:0.8s;"><div class="intro-light-wire"></div><img src="assets/intro_lantern.png?v=5" alt="" class="intro-light-lantern" style="width:26px;" aria-hidden="true" /></div>
+      <div class="intro-light-sway" style="--wh:18px;animation-delay:1.5s;"><div class="intro-light-wire"></div><img src="assets/intro_lantern.png?v=5" alt="" class="intro-light-lantern" style="width:24px;" aria-hidden="true" /></div>
+      <div class="intro-light-sway" style="--wh:46px;animation-delay:0.4s;"><div class="intro-light-wire"></div><img src="assets/intro_lantern.png?v=5" alt="" class="intro-light-lantern" style="width:26px;" aria-hidden="true" /></div>
+      <div class="intro-light-sway" style="--wh:28px;animation-delay:1.2s;"><div class="intro-light-wire"></div><img src="assets/intro_lantern.png?v=5" alt="" class="intro-light-lantern" aria-hidden="true" /></div>
+    </div>
+
+    <div class="angler-score-pill">🎣 Điểm bắt nốt: <span id="anglerScore">0</span> ♪ <span class="intro-score-hint">· Bấm mây/nhân vật trên hoặc thuyền câu dưới để chơi!</span></div>
+
+    <div class="intro-sky-layer" id="introSky">
+      <svg id="intro-sky-beams"></svg>
+      <button class="sky-flyer sky-flyer-left" id="flyerLeft" aria-label="Bắn tan mây bên trái">
+        <img src="assets/intro_flyer_left.png?v=5" alt="" aria-hidden="true" />
+      </button>
+      <button class="sky-flyer sky-flyer-right" id="flyerRight" aria-label="Bắn tan mây bên phải">
+        <img src="assets/intro_flyer_right.png?v=5" alt="" aria-hidden="true" />
+      </button>
+    </div>
 
     <div class="intro-center-plaque">
-      <div class="intro-ring-minimal" aria-hidden="true"></div>
-      <img src="assets/vinyl_audiophile.png?v=3" alt="" class="intro-vinyl-disc" aria-hidden="true" />
-      <div class="intro-label-core">
-        <span class="intro-kicker">VNU-SIS • VOL.01</span>
-        <div class="intro-name">Võ Thị<br/>Phương Lam</div>
-        <div class="intro-sub">Trái Tim Lành Lặn</div>
-        <button class="intro-open-btn" id="introOpenBtn" type="button">Mở Portfolio →</button>
+      <div class="intro-bloom-halo">
+        <span style="position:absolute;top:-12px;left:50%;color:#BAE6FD;font-size:20px;">♪</span>
+        <span style="position:absolute;bottom:-12px;left:50%;color:#7DD3FC;font-size:20px;">♫</span>
+        <span style="position:absolute;left:-10px;top:50%;color:#FFFFFF;font-size:18px;">✦</span>
+        <span style="position:absolute;right:-10px;top:50%;color:#FFFFFF;font-size:18px;">✦</span>
+      </div>
+      <div class="intro-bloom-halo b2"></div>
+      <div class="intro-disc-main">
+        <svg class="intro-disc-arc" viewBox="0 0 360 360">
+          <defs>
+            <path id="arcTop" d="M44,180 A136,136 0 1,1 316,180"/>
+            <path id="arcBot" d="M316,180 A136,136 0 1,1 44,180"/>
+          </defs>
+          <text fill="#BAE6FD" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="3.5">
+            <textPath href="#arcTop" startOffset="50%" text-anchor="middle">VÕ THỊ PHƯƠNG LAM • 24090705</textPath>
+          </text>
+          <text fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="3">
+            <textPath href="#arcBot" startOffset="50%" text-anchor="middle">DIGITAL ALBUM EDITION • VNU-SIS • 2026</textPath>
+          </text>
+        </svg>
+        <div class="intro-label-core">
+          <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.18em;color:#BAE6FD;margin-bottom:4px;">SIDE A • VOL.01</span>
+          <div class="intro-script-title">trái tim<br/>lành lặn</div>
+          <button class="intro-open-btn" id="introOpenBtn">✦ Mở Portfolio ✦</button>
+        </div>
       </div>
     </div>
 
-    <button class="intro-skip-hint" id="introSkipBtn" type="button">Bỏ qua Intro →</button>
+    <div class="intro-ocean-wave" id="introOcean">
+      <canvas class="angler-hook-canvas" id="anglerCanvas"></canvas>
+      <div id="waveCatchableNotes"></div>
+      <button class="angler-boat" id="anglerLeft" style="left:14%;" aria-label="Thả câu bên trái">
+        <img src="assets/intro_angler_left.png?v=5" alt="" aria-hidden="true" />
+      </button>
+      <button class="angler-boat" id="anglerRight" style="left:74%;animation-delay:1.1s;" aria-label="Thả câu bên phải">
+        <img src="assets/intro_angler_right.png?v=5" alt="" aria-hidden="true" />
+      </button>
+      <svg class="wave-layer wave-l1" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,70 C240,10 480,120 720,65 C960,10 1200,110 1440,60 L1440,160 L0,160 Z" fill="#38BDF8"/></svg>
+      <svg class="wave-layer wave-l2" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,85 C260,35 500,135 760,78 C1020,25 1220,120 1440,76 L1440,160 L0,160 Z" fill="#1D4ED8"/></svg>
+      <svg class="wave-layer wave-l3" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,104 C280,68 540,140 800,98 C1060,58 1260,132 1440,94 L1440,160 L0,160 Z" fill="#0B2265"/></svg>
+    </div>
+
+    <button class="intro-skip-hint" id="introSkipBtn">Bỏ qua Intro →</button>
   </div>
 
   <header class="topbar">
@@ -1318,7 +1622,7 @@
     </nav>
 
     <div class="topbar-right">
-      <button class="snow-toggle-btn" id="snowToggleBtn" title="Chuyển chế độ tuyết rơi (Chill / Dày / Tắt)"><span id="snowIcon">❄</span><span class="lbl" id="snowLbl">Tuyết chill</span></button>
+      <button class="snow-toggle-btn" id="snowToggleBtn" title="Chuyển chế độ tuyết rơi (Tuyết nhẹ / Bão tuyết / Tắt)"><span id="snowIcon">❄</span><span class="lbl" id="snowLbl">Tuyết chill</span></button>
       <img src="avt.jpg" alt="Võ Thị Phương Lam" class="profile-chip-avt" data-route="about" />
     </div>
   </header>
@@ -1346,7 +1650,6 @@
           <div>
             <div class="hero-top-pill"><span class="pulse-dot"></span>VNU-SIS • QUẢN LÝ GIẢI TRÍ &amp; SỰ KIỆN • 2026</div>
             <div class="hero-navy-banner" style="overflow:visible;">
-              <img src="assets/blossom_sprig.png?v=3" alt="" style="position:absolute;top:-42px;right:-42px;width:82px;z-index:4;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(6, 19, 59,0.22));animation:floatGentle 6.4s ease-in-out infinite;" aria-hidden="true" />
               <span class="banner-star" style="top:46px;left:18px;font-size:16px;--d:2.8s;">✦</span>
               <span class="banner-star" style="top:44px;right:20px;font-size:20px;--d:3.4s;--dl:0.6s;">★</span>
               <span class="banner-star" style="bottom:18px;left:42px;font-size:14px;--d:2.4s;--dl:1.1s;">✧</span>
@@ -1387,7 +1690,32 @@
             <img src="assets/heart_crystal.png?v=4" alt="" style="position:absolute;top:-30px;left:-28px;width:72px;z-index:7;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(6, 19, 59,0.32));animation:floatGentle 4.6s ease-in-out infinite;" aria-hidden="true" />
             <img src="assets/snowflake_crystal.png?v=4" alt="" style="position:absolute;bottom:-22px;left:-32px;width:62px;z-index:7;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(6, 19, 59,0.3));animation:spinSlow 26s linear infinite;" aria-hidden="true" />
             <div class="sleeve-vinyl" id="heroVinyl" role="button" tabindex="0" aria-label="Phát hoặc tạm dừng Wrong Times">
-              <img src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than 12-inch Trái Tim Lành Lặn" class="sleeve-vinyl-spin" style="width:100%;height:100%;object-fit:contain;display:block;" />
+              <div class="sleeve-vinyl-spin">
+                <img src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than 12-inch Trái Tim Lành Lặn" style="width:100%;height:100%;object-fit:contain;display:block;" />
+                <svg class="hero-vinyl-stickers" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+                  <!-- Electric guitar sticker (cobalt/sky blue) -->
+                  <g transform="translate(184 86) rotate(28) scale(0.9)">
+                    <path d="M0 -34 L3 -8 L10 0 C14 5 11 16 4 20 C-2 23 -12 19 -14 11 C-16 4 -10 -2 -7 -6 L-4 -34 Z" fill="#2563EB" stroke="#E0F2FE" stroke-width="2" stroke-linejoin="round"/>
+                    <rect x="-5" y="-44" width="10" height="12" rx="2" fill="#0B2265" stroke="#BAE6FD" stroke-width="1.6"/>
+                    <line x1="-2" y1="-32" x2="-2" y2="12" stroke="#BAE6FD" stroke-width="1.1"/>
+                    <line x1="2" y1="-32" x2="2" y2="12" stroke="#BAE6FD" stroke-width="1.1"/>
+                    <circle cx="0" cy="8" r="3.5" fill="#0B2265" stroke="#E0F2FE" stroke-width="1.3"/>
+                  </g>
+                  <!-- Sparkle stars (blue & ice white) -->
+                  <path d="M180 184 L184 196 L196 200 L184 204 L180 216 L176 204 L164 200 L176 196 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M68 58 L71 67 L80 70 L71 73 L68 82 L65 73 L56 70 L65 67 Z" fill="#BAE6FD" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <path d="M132 30 L134 36 L140 38 L134 40 L132 46 L130 40 L124 38 L130 36 Z" fill="#FFFFFF"/>
+                  <g transform="translate(76 184) rotate(-14)">
+                    <rect x="-24" y="-12" width="48" height="24" rx="12" fill="#1D4ED8" stroke="#E0F2FE" stroke-width="2"/>
+                    <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" letter-spacing="1">ROCK</text>
+                  </g>
+                  <circle cx="152" cy="52" r="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <circle cx="198" cy="148" r="7" fill="#0B2265" stroke="#7DD3FC" stroke-width="2"/>
+                  <text x="198" y="152" text-anchor="middle" fill="#E0F2FE" font-size="9" font-weight="700">♪</text>
+                  <circle cx="52" cy="134" r="6" fill="#2563EB" stroke="#E0F2FE" stroke-width="1.6"/>
+                  <text x="52" y="137.5" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">★</text>
+                </svg>
+              </div>
             </div>
             <svg class="sleeve-tonearm" id="vinylArm" viewBox="0 0 110 175" fill="none" aria-hidden="true">
               <circle cx="80" cy="24" r="16" fill="#0B2265" stroke="#BAE6FD" stroke-width="2.5"/>
@@ -1626,7 +1954,34 @@
             <button class="goal-tab-btn" data-gidx="4"><span class="goal-tab-num">05</span><span>Hành trang thực tập &amp; dự án</span></button>
           </div>
           <div class="goal-vinyl-wrap">
-            <img src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than mục tiêu Portfolio" class="goal-vinyl-svg" id="goalVinylSvg" />
+            <div class="goal-vinyl-disc" id="goalVinylDisc">
+              <img src="assets/vinyl_audiophile.png?v=3" alt="Đĩa than mục tiêu Portfolio" class="goal-vinyl-svg" id="goalVinylSvg" />
+              <svg class="goal-vinyl-stickers" viewBox="0 0 248 248" fill="none" aria-hidden="true">
+                <!-- Cobalt bow ribbon sticker -->
+                <g transform="translate(88 64) rotate(-18)">
+                  <path d="M0 0 C-14 -12 -22 2 -6 6 C-20 12 -10 22 0 10 C10 22 20 12 6 6 C22 2 14 -12 0 0 Z" fill="#1D4ED8" stroke="#E0F2FE" stroke-width="1.8" stroke-linejoin="round"/>
+                  <circle cx="0" cy="4" r="4" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.2"/>
+                </g>
+                <!-- Mini cassette sticker -->
+                <g transform="translate(174 108) rotate(22)">
+                  <rect x="-18" y="-12" width="36" height="24" rx="4" fill="#0B2265" stroke="#BAE6FD" stroke-width="1.8"/>
+                  <rect x="-12" y="-6" width="24" height="9" rx="2" fill="#2563EB"/>
+                  <circle cx="-6" cy="-1.5" r="2.6" fill="#E0F2FE"/>
+                  <circle cx="6" cy="-1.5" r="2.6" fill="#E0F2FE"/>
+                </g>
+                <!-- Cobalt sparkle star -->
+                <path d="M168 176 L172 186 L182 190 L172 194 L168 204 L164 194 L154 190 L164 186 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+                <!-- Spiral star sticker -->
+                <g transform="translate(74 172) rotate(-12)">
+                  <circle cx="0" cy="0" r="14" fill="#143A8F" stroke="#7DD3FC" stroke-width="1.8"/>
+                  <path d="M0 -8 L2.4 -2.5 L8 -2 L3.6 1.8 L5 7.5 L0 4.2 L-5 7.5 L-3.6 1.8 L-8 -2 L-2.4 -2.5 Z" fill="#E0F2FE"/>
+                </g>
+                <!-- Small glossy stickers -->
+                <circle cx="140" cy="44" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="140" y="47" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="800">★</text>
+                <circle cx="116" cy="202" r="5" fill="#7DD3FC" stroke="#0B2265" stroke-width="1.4"/>
+              </svg>
+            </div>
           </div>
           <div class="goal-detail-card" id="goalDetailBox">
             <span class="pill pill-navy" id="gdBadge" style="align-self:flex-start;">GOAL 01 / 05</span>
@@ -2896,7 +3251,6 @@
     
     <section class="view" id="view-conclusion" aria-label="Trang Tổng kết">
       <div class="section-head" style="margin-top:8px;position:relative;">
-        <img src="assets/butterfly_museum.png?v=3" alt="" style="position:absolute;top:-20px;right:68px;width:108px;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(20,37,66,0.24));animation:floatGentle 4.9s ease-in-out infinite;transform:rotate(-6deg);" aria-hidden="true" />
         <div>
           <div class="eyebrow" style="color:#0B2265;"><span class="eyebrow-dot" style="background:#0B2265;"></span>ALBUM LINER NOTES • REFLECTION</div>
           <h1 class="display-title"><span class="display-underline">Tổng Kết &amp; Ghi Chú Hậu Trường</span></h1>
@@ -3011,7 +3365,7 @@
               <div class="eyebrow" style="color:#7DD3FC;"><span class="eyebrow-dot" style="background:#7DD3FC;"></span>★ STUDIO MASTERING • ĐIỂM TÂM ĐẮC NHẤT</div>
               <h2 style="font-family:var(--font-serif);font-size:1.55rem;color:#FFFFFF;margin-bottom:10px;">Một trang web vừa “mộng mơ” vừa thực sự dùng được</h2>
               <p style="font-size:14px;color:#DBEAFE;margin-bottom:10px;">Điều mình ưng nhất là chiếc portfolio không dừng ở việc chép chữ từ Word lên web. Mỗi bài tập đều có không gian tương tác riêng: <strong>cây thư mục bấm được</strong> (Bài 1), <strong>phòng thẩm định 12 nguồn</strong> (Bài 2), <strong>so sánh 9 câu prompt nguyên văn</strong> (Bài 3), <strong>bảng Trello 11 nhiệm vụ</strong> (Bài 4), <strong>quy trình 4 chặng + biểu đồ 40/60</strong> (Bài 5) và <strong>ma trận 6 nguyên tắc đạo đức</strong> (Bài 6).</p>
-              <p style="font-size:14px;color:#DBEAFE;">Cùng với <strong>intro đĩa than tối giản xoay mượt</strong>, <strong>con trỏ bông tuyết bung lấp lánh</strong> và ca khúc <em>Wrong Times</em> tự phát, mình hy vọng ai ghé qua cũng nhớ đến dấu ấn riêng của <strong>Võ Thị Phương Lam</strong>.</p>
+              <p style="font-size:14px;color:#DBEAFE;">Cùng với <strong>intro cổng đĩa than với hai nghệ sĩ phá mây &amp; câu nốt nhạc</strong>, <strong>con trỏ bông tuyết bung lấp lánh</strong> và ca khúc <em>Wrong Times</em> tự phát, mình hy vọng ai ghé qua cũng nhớ đến dấu ấn riêng của <strong>Võ Thị Phương Lam</strong>.</p>
             </div>
             <div style="padding:18px 20px;border-radius:18px;background:rgba(255,255,255,0.09);border:1px solid rgba(186, 230, 253,0.32);">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
@@ -3150,7 +3504,6 @@
         <input id="globalSearch" type="text" placeholder="TÌM TRONG ALBUM..." autocomplete="off" aria-label="Tìm kiếm trong album" />
       </div>
       <button class="search-clear" id="searchClear" aria-label="Xóa tìm kiếm">×</button>
-      <img src="assets/blossom_botanical.png?v=3" alt="" style="position:absolute;right:-58px;bottom:-22px;width:76px;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(6, 19, 59,0.26));animation:floatGentle 5.5s ease-in-out infinite;" aria-hidden="true" />
     </div>
   </div>
 
@@ -3464,8 +3817,8 @@
         snowMode = 'heavy';
         document.body.classList.remove('snow-off');
         btn.classList.add('blizzard');
-        $('#snowLbl').textContent = 'Tuyết dày';
-        showToast('❄ Đã bật chế độ Tuyết dày bồng bềnh');
+        $('#snowLbl').textContent = 'Bão tuyết';
+        showToast('❄ Đã bật chế độ Bão tuyết bồng bềnh');
       } else if (snowMode === 'heavy') {
         snowMode = 'off';
         document.body.classList.add('snow-off');
@@ -3521,20 +3874,241 @@
     })();
 
     /* =====================================================
-       5. MINIMAL ZERO-LAG GATEFOLD INTRO
+       4. WRONG TIMES AUTOPLAY (YouTube IFrame API + First-Gesture Unlock)
+       ===================================================== */
+    const YT_VIDEO_ID = 'O3pj32O5WN4';
+    let isPlaying = false, isMuted = false, ytPlayer = null, ytReady = false, pendingPlay = true, ytFailed = false, userPaused = false, unlockArmed = false;
+
+    function disarmAutoUnlock() {
+      if (!unlockArmed) return;
+      unlockArmed = false;
+      ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.removeEventListener(ev, autoUnlockHandler, true));
+    }
+    function autoUnlockHandler(e) {
+      if (userPaused || ytFailed) { disarmAutoUnlock(); return; }
+      if (e.target && e.target.closest && e.target.closest('#vinylPlay, #heroVinyl, #miniVinylBtn, #vinylMute, #cornerStamp')) return;
+      if (!ytReady || !ytPlayer) { pendingPlay = true; return; }
+      try {
+        if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) { disarmAutoUnlock(); return; }
+        if (!isMuted) ytPlayer.unMute();
+        ytPlayer.setVolume(80);
+        ytPlayer.playVideo();
+        disarmAutoUnlock();
+      } catch {}
+    }
+    function armAutoUnlock() {
+      if (unlockArmed || userPaused) return;
+      unlockArmed = true;
+      ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, autoUnlockHandler, { capture: true, passive: true }));
+    }
+    function renderTrackUI(subText) {
+      const eq = $('#eqBars'); if (eq) eq.classList.toggle('playing', isPlaying);
+      const sub = $('#vinylTrackSub'); if (sub) sub.textContent = subText || (isPlaying ? 'Đang phát · Dangrangto' : 'Dangrangto · puppy');
+      const mv = $('#miniVinylBtn'); if (mv) mv.classList.toggle('playing', isPlaying);
+      const arm = $('#vinylArm'); if (arm) arm.classList.toggle('playing', isPlaying);
+      const pi = $('#playIcon'); if (pi) pi.innerHTML = isPlaying ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+      const mi = $('#muteIcon'); if (mi) mi.innerHTML = isMuted
+        ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
+        : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+    }
+    window.onYouTubeIframeAPIReady = function () {
+      try {
+        ytPlayer = new YT.Player('ytWrongTimes', {
+          height: '1', width: '1', videoId: YT_VIDEO_ID,
+          playerVars: {
+            autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3,
+            loop: 1, playlist: YT_VIDEO_ID, modestbranding: 1, playsinline: 1,
+            origin: location.origin && location.origin !== 'null' ? location.origin : undefined
+          },
+          events: {
+            onReady: (e) => {
+              ytReady = true; e.target.setVolume(80);
+              if (pendingPlay && !userPaused) {
+                pendingPlay = false;
+                if (isMuted) e.target.mute(); else e.target.unMute();
+                e.target.playVideo();
+                setTimeout(() => { try { if (!userPaused && e.target.getPlayerState() !== YT.PlayerState.PLAYING) armAutoUnlock(); } catch { armAutoUnlock(); } }, 900);
+              }
+            },
+            onStateChange: (e) => {
+              if (e.data === YT.PlayerState.PLAYING) { isPlaying = true; disarmAutoUnlock(); renderTrackUI(); }
+              else if (e.data === YT.PlayerState.PAUSED) { isPlaying = false; renderTrackUI(); }
+              else if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(0); e.target.playVideo(); }
+            },
+            onError: () => { ytFailed = true; isPlaying = false; disarmAutoUnlock(); renderTrackUI('Bấm ↗ để nghe'); }
+          }
+        });
+      } catch { ytFailed = true; }
+    };
+    (function loadYT() {
+      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true;
+      s.onerror = () => { ytFailed = true; }; document.head.appendChild(s);
+    })();
+    armAutoUnlock();
+    function ensurePlay() {
+      userPaused = false; pendingPlay = true;
+      if (ytReady && ytPlayer && !ytFailed) { if (!isMuted) ytPlayer.unMute(); ytPlayer.setVolume(80); ytPlayer.playVideo(); }
+    }
+    function togglePlay() {
+      if (ytFailed) { window.open(`https://www.youtube.com/watch?v=${YT_VIDEO_ID}`, '_blank', 'noopener'); return; }
+      if (!ytReady || !ytPlayer) { pendingPlay = !pendingPlay; userPaused = !pendingPlay; isPlaying = pendingPlay; renderTrackUI(pendingPlay ? 'Đang tải...' : 'Dangrangto · puppy'); return; }
+      if (isPlaying) { userPaused = true; disarmAutoUnlock(); ytPlayer.pauseVideo(); isPlaying = false; renderTrackUI(); }
+      else { userPaused = false; disarmAutoUnlock(); if (isMuted) ytPlayer.mute(); else ytPlayer.unMute(); ytPlayer.setVolume(80); ytPlayer.playVideo(); isPlaying = true; renderTrackUI(); }
+    }
+    ['#vinylPlay', '#heroVinyl', '#miniVinylBtn', '#cornerStamp'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('click', togglePlay); });
+    $('#vinylMute').addEventListener('click', () => {
+      isMuted = !isMuted;
+      if (ytReady && ytPlayer) { if (isMuted) ytPlayer.mute(); else ytPlayer.unMute(); }
+      renderTrackUI();
+    });
+    renderTrackUI();
+
+    /* =====================================================
+       5. GATEFOLD INTRO — SKY CLOUD MELTERS + 2 NOTE ANGLERS!
        ===================================================== */
     const gate = $('#album-intro-gate');
-    let introClosed = false;
+    let introClosed = false, anglerScore = 0;
     function closeIntro() {
       if (introClosed) return;
       introClosed = true;
       ensurePlay();
       gate.classList.add('opening');
       document.body.classList.remove('intro-locked');
-      setTimeout(() => gate.classList.add('gone'), 680);
+      burstSparkles(window.innerWidth / 2, window.innerHeight / 2, 22, ['✦','♪','❄','♫','★']);
+      setTimeout(() => gate.classList.add('gone'), 1050);
     }
     $('#introOpenBtn').addEventListener('click', closeIntro);
     $('#introSkipBtn').addEventListener('click', closeIntro);
+
+    // Sky floating glowing clouds melted by flying musicians' laser beams
+    const skyLayer = $('#introSky');
+    const beamsSvg = $('#intro-sky-beams');
+    let skyClouds = [];
+    function spawnSkyCloud(xPct, yPct) {
+      const el = document.createElement('button');
+      el.className = 'sky-cloud-obj spawn';
+      el.style.left = xPct + '%'; el.style.top = yPct + '%';
+      el.setAttribute('aria-label', 'Bắn tan mây');
+      el.innerHTML = `<div class="cloud-inner"><img src="assets/intro_cloud.png?v=5" alt="" aria-hidden="true" /></div>`;
+      el.addEventListener('click', () => meltCloud(el, Math.random() > 0.5 ? 'flyerLeft' : 'flyerRight'));
+      skyLayer.appendChild(el);
+      skyClouds.push(el);
+    }
+    function meltCloud(target, shooterId) {
+      if (!target || target.classList.contains('melting')) return;
+      const sr = $('#' + shooterId).getBoundingClientRect();
+      const tr = target.getBoundingClientRect();
+      const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l.setAttribute('x1', sr.left + sr.width / 2); l.setAttribute('y1', sr.top + sr.height / 2);
+      l.setAttribute('x2', tr.left + tr.width / 2); l.setAttribute('y2', tr.top + tr.height / 2);
+      l.setAttribute('class', 'sky-beam');
+      beamsSvg.appendChild(l);
+      setTimeout(() => l.remove(), 580);
+      target.classList.add('melting');
+      anglerScore++; $('#anglerScore').textContent = anglerScore;
+      const pop = document.createElement('span'); pop.className = 'angler-pop'; pop.textContent = '+1 ☁';
+      pop.style.left = (tr.left + tr.width / 2) + 'px'; pop.style.top = tr.top + 'px';
+      gate.appendChild(pop); setTimeout(() => pop.remove(), 900);
+      setTimeout(() => {
+        target.remove(); skyClouds = skyClouds.filter(c => c !== target);
+        spawnSkyCloud(22 + Math.random() * 54, 16 + Math.random() * 48);
+      }, 560);
+    }
+    [[24,22],[40,14],[58,28],[70,18]].forEach(([x,y]) => spawnSkyCloud(x,y));
+    $('#flyerLeft').addEventListener('click', () => { if (skyClouds[0]) meltCloud(skyClouds[0], 'flyerLeft'); });
+    $('#flyerRight').addEventListener('click', () => { if (skyClouds.length) meltCloud(skyClouds[skyClouds.length - 1], 'flyerRight'); });
+
+    // 2 Gold-Miner Note Anglers on bottom ocean wave
+    const ocean = $('#introOcean');
+    const aCanvas = $('#anglerCanvas');
+    const aCtx = aCanvas.getContext('2d');
+    const catchWrap = $('#waveCatchableNotes');
+    const noteGlyphs = ['♪','♫','♬','✦','★'];
+    let catchNotes = [];
+    function spawnOceanNote(i) {
+      const el = document.createElement('div');
+      el.className = 'wave-catch-note';
+      const xp = 10 + Math.random() * 80;
+      const bt = 18 + Math.random() * 48;
+      el.style.left = xp + '%'; el.style.bottom = bt + 'px';
+      el.style.animationDelay = (i * 0.4) + 's';
+      el.textContent = noteGlyphs[i % noteGlyphs.length];
+      catchWrap.appendChild(el);
+      catchNotes.push({ el, caught: false });
+    }
+    for (let i = 0; i < 6; i++) spawnOceanNote(i);
+
+    const anglers = [
+      { id: 'anglerLeft', ang: 0.3, dir: 1, len: 22, state: 'swing', speed: 0.026, maxLen: 150, hit: null },
+      { id: 'anglerRight', ang: -0.4, dir: -1, len: 22, state: 'swing', speed: 0.022, maxLen: 150, hit: null }
+    ];
+    function castAngler(a) { if (a.state === 'swing') a.state = 'extend'; }
+    $('#anglerLeft').addEventListener('click', () => castAngler(anglers[0]));
+    $('#anglerRight').addEventListener('click', () => castAngler(anglers[1]));
+    (function anglerLoop() {
+      if (!introClosed) {
+        const ow = ocean.clientWidth || window.innerWidth;
+        const oh = ocean.clientHeight || 220;
+        if (aCanvas.width !== ow || aCanvas.height !== oh) { aCanvas.width = ow; aCanvas.height = oh; }
+        aCtx.clearRect(0, 0, ow, oh);
+        const or = ocean.getBoundingClientRect();
+        anglers.forEach(a => {
+          const bel = $('#' + a.id);
+          const br = bel.getBoundingClientRect();
+          const ox = br.left - or.left + br.width / 2;
+          const oy = br.top - or.top + br.height - 6;
+          if (a.state === 'swing') {
+            a.ang += a.speed * a.dir;
+            if (a.ang > 1.05 || a.ang < -1.05) a.dir *= -1;
+          } else if (a.state === 'extend') {
+            a.len += 5.4;
+            const hx = ox + Math.sin(a.ang) * a.len;
+            const hy = oy + Math.cos(a.ang) * a.len;
+            for (const cn of catchNotes) {
+              if (cn.caught) continue;
+              const nr = cn.el.getBoundingClientRect();
+              const nx = nr.left - or.left + nr.width / 2;
+              const ny = nr.top - or.top + nr.height / 2;
+              if (Math.hypot(hx - nx, hy - ny) < 28) {
+                cn.caught = true; a.hit = cn; a.state = 'retract'; break;
+              }
+            }
+            if (a.len >= a.maxLen || hx < 6 || hx > ow - 6 || hy > oh - 4) a.state = 'retract';
+          } else if (a.state === 'retract') {
+            a.len -= 6.2;
+            const hx = ox + Math.sin(a.ang) * a.len;
+            const hy = oy + Math.cos(a.ang) * a.len;
+            if (a.hit) {
+              a.hit.el.style.left = (hx - 17) + 'px';
+              a.hit.el.style.bottom = (oh - hy - 17) + 'px';
+            }
+            if (a.len <= 22) {
+              a.len = 22; a.state = 'swing';
+              if (a.hit) {
+                a.hit.el.remove();
+                catchNotes = catchNotes.filter(c => c !== a.hit);
+                a.hit = null;
+                anglerScore++; $('#anglerScore').textContent = anglerScore;
+                const pop = document.createElement('span'); pop.className = 'angler-pop'; pop.textContent = '+1 ♪';
+                pop.style.left = br.left + br.width / 2 + 'px'; pop.style.top = (br.top - 10) + 'px';
+                gate.appendChild(pop); setTimeout(() => pop.remove(), 900);
+                // Glide boat slightly & respawn note
+                const nextPct = a.id === 'anglerLeft' ? (8 + Math.random() * 28) : (62 + Math.random() * 26);
+                bel.style.left = nextPct + '%';
+                spawnOceanNote(Math.floor(Math.random() * 5));
+              }
+            }
+          }
+          const hx = ox + Math.sin(a.ang) * a.len;
+          const hy = oy + Math.cos(a.ang) * a.len;
+          aCtx.strokeStyle = 'rgba(224,242,254,0.88)'; aCtx.lineWidth = 2;
+          aCtx.beginPath(); aCtx.moveTo(ox, oy); aCtx.lineTo(hx, hy); aCtx.stroke();
+          aCtx.fillStyle = '#FFFFFF';
+          aCtx.beginPath(); aCtx.arc(hx, hy, 5, 0, Math.PI * 2); aCtx.fill();
+        });
+      }
+      if (!introClosed) requestAnimationFrame(anglerLoop);
+    })();
 
     /* =====================================================
        6. ABOUT INTERACTIONS: 3D FLIP, STATS COUNT-UP, POUCHES, 5-TAB GOALS
